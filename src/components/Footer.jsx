@@ -1,14 +1,22 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
-  Cross,
   MapPin,
   Phone,
   Mail,
   MessageCircle,
   Heart,
   ChevronRight,
-  ArrowRight
+  ArrowRight,
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import churchConfig from '../data/churchConfig';
+import {
+  getLocalizedChurchName,
+  getLocalizedAddress,
+  hasVerifiedPhone,
+  hasVerifiedEmail,
+} from '../utils';
+import EthiopianCrossIcon from './EthiopianCrossIcon';
 
 const FacebookIcon = (props) => (
   <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" {...props}>
@@ -29,36 +37,35 @@ const InstagramIcon = (props) => (
     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
   </svg>
 );
-import { useLanguage } from '../i18n/LanguageContext';
-import churchConfig from '../data/churchConfig';
 
 /**
  * Footer Component for Ethiopian Orthodox Tewahedo Church
  * Features:
- * - 4-Column responsive grid layout (Column 1: Identity, Column 2: Quick Links, Column 3: Services, Column 4: Contact)
- * - Deep Charcoal background (#242124) with Gold (#C6A15B) accents and Ivory (#FAF7F0) text
- * - Social media links (conditional on URL provided in churchConfig)
- * - Multi-language support (English, Amharic, Afaan Oromo) via useLanguage
- * - Bottom bar with copyright year from config and spiritual blessing
+ * - 4-Column responsive grid layout (Identity, Quick Links, Services, Contact)
+ * - Deep Charcoal background with Gold accents and Ivory text
+ * - Safe placeholder guards for phone/email so no invalid tel:/mailto: links render
+ * - Full multi-language support (English, Amharic, Afaan Oromo)
  */
 const Footer = () => {
   const { t, currentLanguage } = useLanguage();
+  const location = useLocation();
 
-  // Localized church name based on current language
-  const localizedChurchName =
-    currentLanguage === 'am'
-      ? (churchConfig.churchNameAmharic || churchConfig.churchName)
-      : currentLanguage === 'om'
-      ? (churchConfig.churchNameOromo || churchConfig.churchName)
-      : churchConfig.churchName;
+  const isActive = (path) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname === path || location.pathname.startsWith(`${path}/`);
+  };
 
-  // Localized tagline
+  const localizedChurchName = getLocalizedChurchName(churchConfig, currentLanguage);
+  const localizedAddress = getLocalizedAddress(churchConfig.address, currentLanguage);
+
   const churchTagline =
-    currentLanguage === 'am'
-      ? churchConfig.churchTaglineAmharic || t('footer.tagline')
-      : t('footer.tagline') || churchConfig.churchTagline || 'Rooted in Ancient Faith, Guided by Tradition, Serving in Heavenly Love';
+    t('footer.tagline') ||
+    (currentLanguage === 'am' ? churchConfig.churchTaglineAmharic : churchConfig.churchTagline) ||
+    'Rooted in Ancient Faith, Guided by Tradition, Serving in Heavenly Love';
 
-  // Quick navigation links
+  const phoneVerified = hasVerifiedPhone(churchConfig.admin);
+  const emailVerified = hasVerifiedEmail(churchConfig.admin);
+
   const quickLinks = [
     { path: '/', label: t('nav.home') || 'Home' },
     { path: '/about', label: t('nav.about') || 'About Us' },
@@ -71,7 +78,6 @@ const Footer = () => {
     { path: '/contact', label: t('nav.contact') || t('contact.title') || 'Contact Us' },
   ];
 
-  // Liturgical & parish services
   const parishServices = [
     {
       title: t('footer.parishLiturgy') || 'Divine Liturgy (Holy Qiddase)',
@@ -91,7 +97,6 @@ const Footer = () => {
     },
   ];
 
-  // Social media channels (only included if URL is provided in churchConfig)
   const socialChannels = [
     {
       platform: 'Facebook',
@@ -119,86 +124,101 @@ const Footer = () => {
 
   return (
     <footer
-      className="bg-[#242124] text-[#FAF7F0] relative border-t-4 border-[#C6A15B]"
+      className="bg-charcoal text-ivory relative border-t-4 border-gold"
       role="contentinfo"
       aria-label="Site Footer"
     >
       {/* Decorative Gold Cross Accent at Top Center */}
-      <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-[#641E2B] text-[#C6A15B] border-2 border-[#C6A15B] shadow-md z-10">
-        <Cross className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+      <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-burgundy text-gold border-2 border-gold shadow-md z-10">
+        <EthiopianCrossIcon className="w-5 h-5" />
       </div>
 
       {/* Main 4-Column Grid Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
-          
           {/* Column 1: Church Identity */}
           <div className="space-y-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#C6A15B] rounded-lg p-1"
+              onClick={() => {
+                if (location.pathname === '/') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className="inline-flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-gold rounded-lg p-1"
               aria-label={`${localizedChurchName} - Home`}
             >
-              <div className="flex items-center justify-center w-11 h-11 rounded-full bg-[#641E2B] text-[#C6A15B] border border-[#C6A15B]/70 shadow-lg group-hover:scale-105 transition-transform duration-200">
-                <Cross className="w-6 h-6 stroke-[2.3]" aria-hidden="true" />
+              <div className="flex items-center justify-center w-11 h-11 rounded-full bg-burgundy text-gold border border-gold/70 shadow-lg group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
+                <EthiopianCrossIcon className="w-6 h-6" />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif font-bold text-base lg:text-lg text-[#FAF7F0] leading-tight">
+                <span className="font-heading font-bold text-base lg:text-lg text-ivory leading-tight">
                   {localizedChurchName}
                 </span>
-                <span className="text-[10px] uppercase tracking-widest text-[#C6A15B] font-semibold">
+                <span className="text-[10px] uppercase tracking-widest text-gold font-semibold">
                   {t('hero.label') || 'Ethiopian Orthodox Tewahedo'}
                 </span>
               </div>
             </Link>
 
-            {/* Gold Divider */}
-            <div className="w-16 h-0.5 bg-[#C6A15B] rounded-full" aria-hidden="true" />
+            <div className="w-16 h-0.5 bg-gold rounded-full" aria-hidden="true" />
 
-            <p className="text-[#FAF7F0]/80 text-sm leading-relaxed">
+            <p className="text-ivory/80 text-sm leading-relaxed">
               {churchTagline}
             </p>
 
             <div className="pt-2">
               <Link
                 to="/donations"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#641E2B] hover:bg-[#7d2a38] border border-[#C6A15B]/60 shadow-sm transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-[#C6A15B]"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-burgundy hover:bg-burgundy-light border border-gold/60 shadow-sm transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-gold"
               >
-                <Heart className="w-3.5 h-3.5 text-[#C6A15B] fill-current" aria-hidden="true" />
+                <Heart className="w-3.5 h-3.5 text-gold fill-current" aria-hidden="true" />
                 <span>{t('donation.title') || 'Support Our Church'}</span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#C6A15B] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                <ChevronRight className="w-3.5 h-3.5 text-gold group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-serif text-[#C6A15B] text-base lg:text-lg font-semibold tracking-wide mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C6A15B]" aria-hidden="true" />
+            <h3 className="font-heading text-gold text-base lg:text-lg font-semibold tracking-wide mb-4 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
               {t('footer.quickLinks') || 'Quick Links'}
             </h3>
-            <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="inline-flex items-center gap-2 text-sm text-[#FAF7F0]/80 hover:text-[#C6A15B] transition-colors duration-200 group focus:outline-none focus:ring-1 focus:ring-[#C6A15B] rounded py-0.5"
-                  >
-                    <ChevronRight
-                      className="w-3.5 h-3.5 text-[#C6A15B]/60 group-hover:text-[#C6A15B] group-hover:translate-x-0.5 transition-all"
-                      aria-hidden="true"
-                    />
-                    <span>{link.label}</span>
-                  </Link>
-                </li>
-              ))}
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:block md:space-y-2.5">
+              {quickLinks.map((link) => {
+                const active = isActive(link.path);
+                return (
+                  <li key={link.path}>
+                    <Link
+                      to={link.path}
+                      aria-current={active ? 'page' : undefined}
+                      className={`inline-flex items-center gap-1.5 sm:gap-2 text-sm transition-colors duration-200 group focus:outline-none focus:ring-1 focus:ring-gold rounded py-1 md:py-0.5 ${
+                        active
+                          ? 'text-gold-light font-semibold'
+                          : 'text-ivory/85 hover:text-gold-light'
+                      }`}
+                    >
+                      <ChevronRight
+                        className={`w-3.5 h-3.5 flex-shrink-0 transition-all ${
+                          active
+                            ? 'text-gold translate-x-0.5'
+                            : 'text-gold/70 group-hover:text-gold group-hover:translate-x-0.5'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span>{link.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           {/* Column 3: Our Services */}
           <div>
-            <h3 className="font-serif text-[#C6A15B] text-base lg:text-lg font-semibold tracking-wide mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C6A15B]" aria-hidden="true" />
+            <h3 className="font-heading text-gold text-base lg:text-lg font-semibold tracking-wide mb-4 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
               {t('footer.services') || t('services.title') || 'Our Services'}
             </h3>
             <ul className="space-y-3.5">
@@ -206,25 +226,25 @@ const Footer = () => {
                 <li key={index} className="group">
                   <Link
                     to="/services"
-                    className="block focus:outline-none focus:ring-1 focus:ring-[#C6A15B] rounded p-1 -m-1"
+                    className="block focus:outline-none focus:ring-1 focus:ring-gold rounded p-1 -m-1"
                   >
-                    <div className="text-sm font-medium text-[#FAF7F0] group-hover:text-[#C6A15B] transition-colors duration-200 flex items-center justify-between">
+                    <div className="text-sm font-medium text-ivory group-hover:text-gold-light transition-colors duration-200 flex items-center justify-between">
                       <span>{service.title}</span>
-                      <ChevronRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 text-[#C6A15B] transition-all" aria-hidden="true" />
+                      <ChevronRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 text-gold transition-all" aria-hidden="true" />
                     </div>
-                    <div className="text-xs text-[#FAF7F0]/60 mt-0.5">
+                    <div className="text-xs text-ivory/65 mt-0.5">
                       {service.desc}
                     </div>
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-4 pt-3 border-t border-[#3a373a]">
+            <div className="mt-4 pt-3 border-t border-charcoal-light">
               <Link
                 to="/services"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C6A15B] hover:text-[#d4b477] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C6A15B]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:text-gold-light transition-colors focus:outline-none focus:ring-1 focus:ring-gold"
               >
-                <span>{t('services.schedule') || 'Weekly Liturgical Schedule'}</span>
+                <span>{t('footer.weeklySchedule') || t('services.schedule') || 'Weekly Liturgical Schedule'}</span>
                 <ArrowRight className="w-3 h-3" aria-hidden="true" />
               </Link>
             </div>
@@ -232,81 +252,80 @@ const Footer = () => {
 
           {/* Column 4: Contact Info */}
           <div>
-            <h3 className="font-serif text-[#C6A15B] text-base lg:text-lg font-semibold tracking-wide mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C6A15B]" aria-hidden="true" />
+            <h3 className="font-heading text-gold text-base lg:text-lg font-semibold tracking-wide mb-4 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
               {t('footer.contact') || t('contact.title') || 'Contact Us'}
             </h3>
             <div className="space-y-3.5 text-sm">
-              
               {/* Address */}
-              {churchConfig.address?.full && (
-                <div className="flex items-start gap-3 text-[#FAF7F0]/80">
-                  <MapPin className="w-4 h-4 text-[#C6A15B] mt-1 shrink-0" aria-hidden="true" />
+              {localizedAddress && (
+                <div className="flex items-start gap-3 text-ivory/85">
+                  <MapPin className="w-4 h-4 text-gold mt-1 shrink-0" aria-hidden="true" />
                   <div className="text-xs leading-relaxed">
-                    <p className="font-medium text-[#FAF7F0]">{churchConfig.address.full}</p>
-                    {churchConfig.address.country && (
-                      <p className="text-[#FAF7F0]/60">{churchConfig.address.country}</p>
-                    )}
+                    <p className="font-medium text-ivory">{localizedAddress}</p>
                   </div>
                 </div>
               )}
 
-              {/* Phone */}
-              {churchConfig.admin?.phone && (
-                <div className="flex items-center gap-3 text-[#FAF7F0]/80">
-                  <Phone className="w-4 h-4 text-[#C6A15B] shrink-0" aria-hidden="true" />
+              {/* Phone (only clickable tel: when verified) */}
+              <div className="flex items-center gap-3 text-ivory/85">
+                <Phone className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
+                {phoneVerified ? (
                   <a
                     href={`tel:${churchConfig.admin.phone.replace(/\s+/g, '')}`}
-                    className="text-xs hover:text-[#C6A15B] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C6A15B] rounded"
+                    className="text-xs hover:text-gold-light transition-colors focus:outline-none focus:ring-1 focus:ring-gold rounded"
                   >
                     {churchConfig.admin.phone}
                   </a>
-                </div>
-              )}
+                ) : (
+                  <span className="text-xs text-ivory/65">
+                    {t('contact.callPending') || 'Parish phone pending confirmation'}
+                  </span>
+                )}
+              </div>
 
-              {/* Email */}
-              {churchConfig.admin?.email && (
-                <div className="flex items-center gap-3 text-[#FAF7F0]/80">
-                  <Mail className="w-4 h-4 text-[#C6A15B] shrink-0" aria-hidden="true" />
+              {/* Email (only clickable mailto: when verified) */}
+              <div className="flex items-start gap-3 text-ivory/85 min-w-0">
+                <Mail className="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+                {emailVerified ? (
                   <a
                     href={`mailto:${churchConfig.admin.email}`}
-                    className="text-xs hover:text-[#C6A15B] transition-colors truncate max-w-[200px] focus:outline-none focus:ring-1 focus:ring-[#C6A15B] rounded"
+                    className="text-xs hover:text-gold-light transition-colors break-all focus:outline-none focus:ring-1 focus:ring-gold rounded"
                     title={churchConfig.admin.email}
                   >
                     {churchConfig.admin.email}
                   </a>
-                </div>
-              )}
+                ) : (
+                  <span className="text-xs text-ivory/65">
+                    {t('contact.emailPending') || 'Parish email pending confirmation'}
+                  </span>
+                )}
+              </div>
 
               {/* Contact Page Link */}
               <div className="pt-2">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C6A15B] hover:text-[#d4b477] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C6A15B]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:text-gold-light transition-colors focus:outline-none focus:ring-1 focus:ring-gold"
                 >
                   <span>{t('contact.getDirections') || 'Get Directions'}</span>
                   <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
 
       {/* Bottom Bar: Copyright & Social Channels */}
-      <div className="border-t border-[#3a373a] bg-[#1d1b1d]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F0]/60">
-          
-          {/* Copyright notice */}
+      <div className="border-t border-charcoal-light bg-[#1d1b1d]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pb-6 sm:pr-20 xl:pr-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/70">
           <div className="text-center sm:text-left flex items-center gap-2">
             <span>
               &copy; {copyrightYear} {localizedChurchName}. {t('footer.copyright') || 'All rights reserved.'}
             </span>
           </div>
 
-          {/* Social Media Links (if provided in config) */}
           {socialChannels.length > 0 && (
             <div
               className="flex items-center gap-3"
@@ -321,7 +340,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit our ${channel.platform} page`}
-                    className="p-2 rounded-full bg-[#242124] text-[#FAF7F0]/80 hover:text-[#C6A15B] hover:bg-[#641E2B] transition-all duration-200 border border-[#3a373a] hover:border-[#C6A15B] focus:outline-none focus:ring-2 focus:ring-[#C6A15B]"
+                    className="p-2 rounded-full bg-charcoal text-ivory/80 hover:text-gold hover:bg-burgundy transition-all duration-200 border border-charcoal-light hover:border-gold focus:outline-none focus:ring-2 focus:ring-gold"
                   >
                     <IconComponent className="w-4 h-4" aria-hidden="true" />
                   </a>
@@ -330,11 +349,9 @@ const Footer = () => {
             </div>
           )}
 
-          {/* Spiritual Peace / Blessing in Ethiopian Tradition */}
-          <div className="text-center sm:text-right text-[11px] text-[#C6A15B]/80 font-medium tracking-wide">
+          <div className="text-center sm:text-right text-[11px] text-gold/90 font-medium tracking-wide">
             {t('footer.blessing') || 'May God Bless & Protect Our Holy Sanctuary'}
           </div>
-
         </div>
       </div>
     </footer>
@@ -342,3 +359,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

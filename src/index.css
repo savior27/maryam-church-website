@@ -16,7 +16,7 @@
   --color-burgundy-dark: #4a1620;
   --color-gold: #C6A15B;
   --color-gold-light: #d4b477;
-  --color-gold-dark: #a8873d;
+  --color-gold-dark: #8F6F30;
   --color-ivory: #FAF7F0;
   --color-ivory-dark: #F0EBE0;
   --color-charcoal: #242124;
@@ -32,40 +32,53 @@
 /* ============================================
    Base Styles
    ============================================ */
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    overflow-x: clip;
   }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
-}
 
-body {
-  font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
-  color: #242124;
-  background-color: #FAF7F0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    color: #242124;
+    background-color: #FAF7F0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-/* ============================================
-   Typography
-   ============================================ */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', serif;
-}
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
 
-/* Ethiopic text styling */
-[lang="am"], .ethiopic-text {
-  font-family: 'Noto Sans Ethiopic', sans-serif;
+  [lang="am"], .ethiopic-text {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a, button, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 /* ============================================
@@ -113,8 +126,9 @@ h1, h2, h3, h4, h5, h6 {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
+.animate-fade-in,
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
 }
 
 .animate-slide-down {
@@ -178,18 +192,13 @@ h1, h2, h3, h4, h5, h6 {
   backdrop-filter: blur(4px);
 }
 
-/* ============================================
-   Responsive Image Helpers
-   ============================================ */
-/* Prevent horizontal overflow from any element */
-html, body {
-  overflow-x: hidden;
+/* Hide scrollbar while keeping horizontal scroll on compact strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-/* Ensure all images are responsive by default */
-img {
-  max-width: 100%;
-  height: auto;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Hero background images: show more of the building on small screens */

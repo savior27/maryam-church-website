@@ -3,22 +3,29 @@ import { useLocation } from 'react-router-dom';
 
 /**
  * ScrollToTop Component
- * 
- * Automatically scrolls the browser window to top (0, 0)
- * whenever the React Router route / pathname changes.
- * Returns null as it does not render any visual elements.
+ *
+ * Automatically scrolls to a matching #hash target smoothly when present,
+ * or resets to the top (0, 0) whenever the pathname changes.
  */
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    // Instant scroll to top on route change to prevent layout jumping
+    if (hash) {
+      const targetId = hash.replace('#', '');
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'instant',
     });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }

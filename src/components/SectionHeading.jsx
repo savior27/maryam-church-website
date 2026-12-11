@@ -26,7 +26,7 @@ export default function SectionHeading({
     >
       {/* Optional small label text */}
       {label && (
-        <span className="inline-block text-xs md:text-sm font-semibold uppercase tracking-wider text-gold font-body mb-2">
+        <span className="inline-block text-xs md:text-sm font-semibold uppercase tracking-wider text-gold-dark font-body mb-2">
           {label}
         </span>
       )}

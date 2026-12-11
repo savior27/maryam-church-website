@@ -27,7 +27,10 @@ export const translations = {
       heading: "Welcome to St. Mary Church in Ketabero",
       subtext: "A sacred sanctuary preserving ancient apostolic faith, holy sacraments, and loving Christian fellowship in Ketabero Kebele, Agaro Woreda, Jimma Zone, Ethiopia.",
       primaryBtn: "Discover Our Church",
-      secondaryBtn: "Support Our Church"
+      secondaryBtn: "Support Our Church",
+      exploreBtn: "Explore Our Church",
+      learnMoreBtn: "Learn More",
+      locationBadge: "Ketabero Kebele • Agaro Woreda • Jimma Zone, Ethiopia"
     },
     about: {
       title: "About St. Mary Church",
@@ -100,7 +103,53 @@ export const translations = {
       viewContactPage: "View Contact Page for Directions",
       makeContribution: "Support St. Mary Church",
       apostolicHeritage: "Apostolic Heritage",
-      unbrokenFaith: "Centuries of Unbroken Orthodox Faith"
+      unbrokenFaith: "Centuries of Unbroken Orthodox Faith",
+      welcomeSection: {
+        label: "Welcome in Christ",
+        title: "A Sacred Home of Peace, Prayer & Grace",
+        message: "In the name of the Father, and of the Son, and of the Holy Spirit, One God, Amen. We warmly welcome you to St. Mary Ethiopian Orthodox Tewahedo Church in Ketabero Kebele, Agaro Woreda, Jimma Zone.",
+        intro: "Rooted in the ancient apostolic faith of Ethiopia, our parish serves as a sanctuary of Divine Liturgy (Qeddase), daily canonical prayer, Sunday School formation, and compassionate Christian love for families, youth, and visitors alike.",
+        sanctuaryCaption: "St. Mary Sanctuary • Ketabero, Agaro",
+        etiquetteTitle: "Sanctuary Etiquette",
+        supportLink: "Support Our Church"
+      },
+      aboutSection: {
+        label: "Heritage, Faith & Purpose",
+        title: "About St. Mary Church",
+        historyTitle: "Church History",
+        spiritualTitle: "Spiritual Importance",
+        spiritualDesc: "Centered on the Holy Eucharist (Qurbana), the Seven Sacred Mysteries, the heavenly chants of Saint Yared, and the intercession of the Holy Virgin Saint Mary, our sanctuary nurtures eternal hope, repentance, and unity across generations."
+      },
+      activitiesSection: {
+        label: "Sacred Parish Life",
+        title: "Church Activities & Worship",
+        subtitle: "Participate in the living liturgical rhythm, prayer gatherings, feast commemorations, and charitable outreach of our parish.",
+        worshipTitle: "Worship Services",
+        worshipMeta: "Sundays & Feasts • 6:00 AM – 10:00 AM",
+        worshipDesc: "The central Divine Liturgy (Qeddase) with Holy Scripture readings, Saint Yared's sacred Zema hymns, and Holy Communion (Qurbana).",
+        prayerTitle: "Prayer Activities",
+        prayerMeta: "Daily • Dawn & Twilight",
+        prayerDesc: "Morning Kidan & Mahlet (5:00 AM – 6:30 AM) and Evening Wazema & Seataat (6:00 PM – 7:00 PM) prayers lifting our community in peace.",
+        celebrationsTitle: "Religious Celebrations",
+        celebrationsMeta: "Annual & Monthly Feast Days",
+        celebrationsDesc: "Solemn commemorations of Meskel, Timkat, Fasika, Hidar Tsion, Kidane Mehret, and canonical fasting liturgies throughout the year.",
+        communityTitle: "Community Activities",
+        communityMeta: "Sundays • 10:30 AM – 12:30 PM",
+        communityDesc: "Sunday School & Youth Ministry biblical instruction, Zema choir training, parish fellowship gatherings, and benevolent outreach."
+      },
+      gallerySection: {
+        label: "Sacred Moments",
+        title: "Parish Life & Sanctuary Gallery",
+        subtitle: "Glimpses of our St. Mary sanctuary in Ketabero, liturgical processions, and parish community fellowship.",
+        viewMoreBtn: "View More Gallery"
+      },
+      eventsSection: {
+        label: "Liturgical Calendar & Gatherings",
+        title: "Upcoming Celebrations & Activities",
+        subtitle: "Join our congregation for upcoming Ethiopian Orthodox feasts, canonical fasting seasons, and community gatherings.",
+        viewCalendarBtn: "View Full Calendar",
+        viewNewsBtn: "Parish Announcements"
+      }
     },
     services: {
       title: "Liturgical Services & Worship",
@@ -135,6 +184,16 @@ export const translations = {
       calendarNotice: "The Ethiopian Orthodox Church calendar follows the Ge'ez calendar system. Movable feast dates vary each liturgical year.",
       filterBy: "Filter Events",
       upcomingEvents: "Upcoming Events & Commemorations",
+      quickJump: "Quick Jump:",
+      liturgicalMonth: "Liturgical Month",
+      legendLabel: "Liturgical Legend:",
+      clearFilter: "Clear day filter",
+      showAllInMonth: "Show All in",
+      showingFor: "Showing commemorations for",
+      clickDayHint: "Click any calendar day to inspect specific dates",
+      recordedForMonth: "Events & feasts for",
+      noticeTitle: "Liturgical Calendar Notice",
+      noEventsMonthDesc: "No liturgical events or feast days recorded for this month. Please check other months or contact the church office.",
       daysOfWeek: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     },
     news: {
@@ -150,7 +209,12 @@ export const translations = {
       backToNews: "Return to News",
       articleNotFound: "Article Not Found",
       articleNotFoundDesc: "The announcement or article you are searching for does not exist or may have been archived.",
-      sampleNotice: "The announcements displayed here are representative samples. Official parish bulletins will be published regularly by church administration."
+      parishAuthor: "Parish Administration",
+      blessingQuote: "\"Peace and blessings be with our entire parish community.\"",
+      searchPlaceholder: "Search announcements...",
+      allCategories: "All",
+      noMatches: "No announcements match your search.",
+      sampleNotice: "Parish bulletins and spiritual announcements are shared here. Contact the parish administration for the latest weekly notices."
     },
     teachings: {
       title: "Spiritual Teachings",
@@ -186,7 +250,13 @@ export const translations = {
         communityActivities: "Community Activities",
         churchEvents: "Church Events"
       },
-      sampleNotice: "The photographs displayed are representative imagery depicting authentic Ethiopian Orthodox Tewahedo liturgical life and sanctuary architecture."
+      sampleNotice: "Our authentic parish photograph of St. Mary Church in Ketabero is featured first, accompanied by representative imagery of Ethiopian Orthodox Tewahedo liturgical life and heritage.",
+      officialBadge: "Official Parish Photo • Ketabero",
+      representativeBadge: "Representative Orthodox Photo",
+      featuredTitle: "St. Mary Church Sanctuary in Ketabero",
+      featuredSubtitle: "Photographed in Ketabero Kebele, Agaro Woreda, Jimma Zone — click to view full screen.",
+      viewFullScreen: "View Full Size",
+      keyboardHint: "Use ← → arrow keys or swipe to browse • Esc to close"
     },
     donation: {
       title: "Support St. Mary Church (Ketabero)",
@@ -210,7 +280,25 @@ export const translations = {
       step3: "Verify that the account holder name matches St. Mary Ethiopian Orthodox Tewahedo Church.",
       step4: "Specify your contribution amount, complete the transfer, and save your receipt.",
       notConfigured: "Official bank account details for St. Mary Church in Ketabero are currently being verified by parish administration. Please verify with the church office before sending funds.",
-      paymentRef: "Reference Note: Please use 'St. Mary Ketabero' and your full name as payment reference."
+      paymentRef: "Reference Note: Please use 'St. Mary Ketabero' and your full name as payment reference.",
+      pendingStatus: "Pending Verification",
+      copyPendingBtn: "Account Number (Pending)",
+      thankYouTitle: "Thank You for Your Sacred Support",
+      thankYouVerse: "\"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.\" (2 Corinthians 9:7)",
+      otherMethods: "Additional donation methods may be added. Please contact the church for more information.",
+      contactAdmin: "Contact Church Administration",
+      building: {
+        badge: "Church Building Project",
+        heading: "Help Us Complete the House of God",
+        verse: "\"The God of heaven will give us success. We his servants will start rebuilding.\"",
+        cite: "— Nehemiah 2:20",
+        p1: "Our beloved St. Mary Ethiopian Orthodox Tewahedo Church in Ketabero, Agaro, Ethiopia, is in the process of building a new house of worship. Through God's grace and the dedication of our community, construction has progressed, but work remains to complete this sacred place.",
+        p2: "We warmly invite our faithful, families, friends, and all people of goodwill to join us in completing this holy work.",
+        p3: "Your contribution, whether large or small, can help us complete a place where future generations can worship God, receive spiritual guidance, celebrate the Holy Sacraments, and grow in faith.",
+        p4: "Together, with faith, love, and generosity, we can complete the house of God.",
+        closing: "Give with love. Build with faith. Leave a legacy for generations to come.",
+        cta: "Support Our Church Building"
+      }
     },
     contact: {
       title: "Contact St. Mary Church",
@@ -220,10 +308,12 @@ export const translations = {
       parishOffice: "Parish Office & Inquiries",
       callNow: "Call Now",
       callPending: "Call Now (Pending Setup)",
+      phonePendingText: "Phone number pending confirmation",
       whatsapp: "WhatsApp",
       directMessaging: "Direct Messaging",
       chatWhatsApp: "Chat on WhatsApp",
       whatsappPending: "WhatsApp (Pending)",
+      availableSoon: "Available soon",
       email: "Email",
       writtenInquiries: "Written Inquiries",
       sendEmail: "Send Email",
@@ -232,13 +322,16 @@ export const translations = {
       administrator: "Church Administrator",
       timetable: "Parish Timetable",
       officeHours: "Office Hours",
+      officeHoursSchedule: "Confirmed weekly by parish administration",
       officeHoursDesc: "Clergy counseling and parish administration schedule will be posted here.",
       physicalAddress: "Physical Church Address",
       parishLocation: "Parish Location (Ketabero)",
       parishMap: "Parish Map & Directions to Ketabero",
       interactiveMap: "Interactive Map",
       mapPendingDesc: "Map location will be updated when verified coordinates for Ketabero sanctuary are confirmed.",
+      coordinatesPending: "Geographic Coordinates Pending",
       getDirections: "Get Directions in Google Maps",
+      directionsPending: "Directions (Pending Map)",
       noticePlaceholder: "Official church phone numbers and exact GPS coordinates for St. Mary Church in Ketabero will be updated upon church administration confirmation.",
       address: "Church Address",
       phone: "Phone Number",
@@ -246,7 +339,27 @@ export const translations = {
       zone: "Zone",
       country: "Country",
       visitingNoticeTitle: "Visiting the Sanctuary",
-      visitingNoticeText: "Modest dress is customary (white Netela / shawl for prayer). Shoes are removed before entering the sanctuary floor."
+      visitingNoticeText: "Modest dress is customary (white Netela / shawl for prayer). Shoes are removed before entering the sanctuary floor.",
+      composer: {
+        label: "Parish & Prayer Request",
+        title: "Prepare a Message or Prayer Request",
+        subtitle: "Draft an inquiry, blessing request, or building support note to copy or send using your own email or messaging app.",
+        nameLabel: "Your Full Name",
+        namePlaceholder: "Enter your full name",
+        topicLabel: "Inquiry Topic",
+        topics: {
+          prayer: "Prayer Request & Blessing",
+          sacraments: "Baptism / Marriage / Counseling",
+          building: "Church Building Support",
+          general: "General Parish Inquiry"
+        },
+        messageLabel: "Your Message",
+        messagePlaceholder: "Write your prayer request, question, or message for the parish clergy...",
+        copyBtn: "Copy Formatted Message",
+        copiedBtn: "Message Copied!",
+        emailBtn: "Open in Email App",
+        validationError: "Please enter your name and message first."
+      }
     },
     footer: {
       quickLinks: "Quick Links",
@@ -304,7 +417,10 @@ export const translations = {
       heading: "እንኳን ወደ ከታቤሮ ቅድስት ማርያም ቤተ ክርስቲያን በደህና መጡ",
       subtext: "በከታቤሮ ቀበሌ፣ አጋሮ ወረዳ፣ ጅማ ዞን በጥንታዊ ሐዋርያዊት እምነት፣ በቅዱስ ቅዳሴና በመንፈሳዊ አንድነት የተመሠረተ ቅዱስ ማኅበር።",
       primaryBtn: "ስለ ቤተ ክርስቲያናችን ይወቁ",
-      secondaryBtn: "ቤተ ክርስቲያናችንን ይደግፉ"
+      secondaryBtn: "ቤተ ክርስቲያናችንን ይደግፉ",
+      exploreBtn: "ቤተ ክርስቲያናችንን ይጎብኙ",
+      learnMoreBtn: "ተጨማሪ ይወቁ",
+      locationBadge: "ከታቤሮ ቀበሌ • አጋሮ ወረዳ • ጅማ ዞን፣ ኢትዮጵያ"
     },
     about: {
       title: "ስለ ቅድስት ማርያም ቤተ ክርስቲያናችን",
@@ -377,7 +493,53 @@ export const translations = {
       viewContactPage: "ለአቅጣጫ መረጃ የአድራሻ ገጹን ይመልከቱ",
       makeContribution: "የከታቤሮ ቅድስት ማርያም ቤተ ክርስቲያንን ይደግፉ",
       apostolicHeritage: "ሐዋርያዊ ትውፊት",
-      unbrokenFaith: "የዘመናት ያልተቋረጠ የኦርቶዶክስ እምነት"
+      unbrokenFaith: "የዘመናት ያልተቋረጠ የኦርቶዶክስ እምነት",
+      welcomeSection: {
+        label: "በክርስቶስ ሰላምታ",
+        title: "የሰላም፣ የጸሎትና የጸጋ ቅዱስ ማዕከል",
+        message: "በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ አሜን። በከታቤሮ ቀበሌ፣ አጋሮ ወረዳ፣ ጅማ ዞን ወደሚገኘው የቅድስት ማርያም የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን እንኳን በሰላም መጡ።",
+        intro: "በጥንታዊ ሐዋርያዊት እምነት ላይ የተመሠረተው ደብራችን የቅዱስ ቅዳሴ፣ የዕለት ተዕለት የኪዳንና የዋዜማ ጸሎት፣ የሰንበት ትምህርት ቤት አገልግሎትና የክርስቲያናዊ ፍቅር ቅዱስ አውድማ ነው።",
+        sanctuaryCaption: "የከታቤሮ ቅድስት ማርያም ቤተ መቅደስ",
+        etiquetteTitle: "ወደ ቤተ መቅደስ ሲመጡ",
+        supportLink: "ቤተ ክርስቲያናችንን ይደግፉ"
+      },
+      aboutSection: {
+        label: "ታሪካችን፣ ተልዕኳችንና እሴታችን",
+        title: "ስለ ቅድስት ማርያም ቤተ ክርስቲያናችን",
+        historyTitle: "የቤተ ክርስቲያን ታሪክ",
+        spiritualTitle: "መንፈሳዊ ፋይዳና ጸጋ",
+        spiritualDesc: "በቅዱስ ቁርባን፣ በሰባቱ ምሥጢራተ ቤተ ክርስቲያን፣ በቅዱስ ያሬድ ሰማያዊ ዜማና በእመቤታችን ቅድስት ድንግል ማርያም አማላጅነት የተመሠረተው ደብራችን ለትውልዱ የንስሐ፣ የሰላምና የዘላለም ተስፋ ምንጭ ነው።"
+      },
+      activitiesSection: {
+        label: "የደብሩ ቅዱስ አገልግሎት",
+        title: "የቤተ ክርስቲያን አገልግሎቶችና እንቅስቃሴዎች",
+        subtitle: "በቅዱስ ቅዳሴ፣ በዕለታዊ ጸሎት፣ በታላላቅ በዓላትና በማኅበረሰብ አገልግሎት አብረውን ይሳተፉ።",
+        worshipTitle: "የአምልኮና የቅዳሴ አገልግሎት",
+        worshipMeta: "እሁድና የበዓላት ቀናት • ከጧቱ 12:00 – 4:00",
+        worshipDesc: "የቅዱሳት መጻሕፍት ንባብ፣ ያሬዳዊ ዜማ እና የክርስቶስ ቅዱስ ሥጋና ደም የሚቀበልበት የቅዱስ ቅዳሴ አገልግሎት።",
+        prayerTitle: "የጸሎት መርሃ ግብራት",
+        prayerMeta: "በየቀኑ • ማለዳና ምሽት",
+        prayerDesc: "የማለዳ ኪዳንና ማኅሌት (11:00 – 12:30) እንዲሁም የማታ ዋዜማና ሰዓታት (12:00 – 1:00) ለምዕመናን ሰላምና በረከት።",
+        celebrationsTitle: "ሃይማኖታዊ በዓላት",
+        celebrationsMeta: "ዓመታዊና ወርሃዊ የንግሥ በዓላት",
+        celebrationsDesc: "የመስቀል፣ የጥምቀት፣ የፋሲካ፣ የኅዳር ጽዮን፣ የኪዳነ ምሕረት በዓላትና የአጽዋማት ልዩ ጸሎቶች።",
+        communityTitle: "የማኅበረሰብ እንቅስቃሴዎች",
+        communityMeta: "እሁድ • ከቀኑ 4:30 – 6:30",
+        communityDesc: "የሰንበት ትምህርት ቤትና የወጣቶች ጉባኤ፣ የመጽሐፍ ቅዱስ ጥናት፣ የዝማሬ ልምምድና የበጎ አድራጎት ድጋፍ።"
+      },
+      gallerySection: {
+        label: "የበረከት ትውስታዎች",
+        title: "የቤተ መቅደሱና የማኅበረሰቡ ማዕከለ-ስዕላት",
+        subtitle: "በከታቤሮ የሚገኘውን የቅድስት ማርያም ቤተ ክርስቲያንን፣ መንፈሳዊ በዓላትንና የምዕመናንን ኅብረት ይመልከቱ።",
+        viewMoreBtn: "ተጨማሪ ፎቶዎችን ይመልከቱ"
+      },
+      eventsSection: {
+        label: "የበዓላት ቀን መቁጠሪያና ጉባኤያት",
+        title: "ቀጣይ ሃይማኖታዊ በዓላትና እንቅስቃሴዎች",
+        subtitle: "ዓመታዊ የኢትዮጵያ ኦርቶዶክስ በዓላትን፣ የአጽዋማት ወቅቶችንና የደብሩን ጉባኤያት ይከታተሉ።",
+        viewCalendarBtn: "ሙሉ የቀን መቁጠሪያ ይመልከቱ",
+        viewNewsBtn: "የደብሩ ማስታወቂያዎች"
+      }
     },
     services: {
       title: "የቅዳሴና የጸሎት አገልግሎቶች",
@@ -412,6 +574,16 @@ export const translations = {
       calendarNotice: "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን የዘመን አቆጣጠር የግዕዝ የቀን መቁጠሪያ ሥርዓትን ይከተላል። ተንቀሳቃሽ በዓላት በየዓመቱ ይለያያሉ።",
       filterBy: "በዓላትን ለይተው ይመልከቱ",
       upcomingEvents: "ቀጣይ በዓላትና መታሰቢያዎች",
+      quickJump: "ቀጥታ መሸጋገሪያ፦",
+      liturgicalMonth: "የሥርዓተ አምልኮ ወር",
+      legendLabel: "የቀለማት መመሪያ፦",
+      clearFilter: "ሁሉንም አሳይ",
+      showAllInMonth: "ሁሉንም አሳይ —",
+      showingFor: "የተመረጠው ቀን፦",
+      clickDayHint: "ዝርዝር ለማየት ማንኛውንም ቀን ይጫኑ",
+      recordedForMonth: "የተመዘገቡ በዓላት፦",
+      noticeTitle: "የቀን መቁጠሪያ ማስታወሻ",
+      noEventsMonthDesc: "ለዚህ ወር የተመዘገበ በዓል የለም። እባክዎ ሌሎች ወራትን ይመልከቱ።",
       daysOfWeek: ["እሁድ", "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "አርብ", "ቅዳሜ"]
     },
     news: {
@@ -427,7 +599,12 @@ export const translations = {
       backToNews: "ወደ ዜናዎች ይመለሱ",
       articleNotFound: "ጽሑፉ አልተገኘም",
       articleNotFoundDesc: "የፈለጉት ዜና ወይም ማስታወቂያ አልተገኘም ወይም ተዛውሯል።",
-      sampleNotice: "እዚህ የቀረቡት ማስታወቂያዎች ለናሙና የቀረቡ ናቸው። ይፋዊ የደብሩ ሰሌዳዎች በቤተ ክርስቲያኑ አስተዳደር በየጊዜው ይለጠፋሉ።"
+      parishAuthor: "የደብሩ አስተዳደር",
+      blessingQuote: "«ሰላምና በረከት ለመላው የደብራችን ማኅበረሰብ ይሁን።»",
+      searchPlaceholder: "ዜናዎችን ይፈልጉ...",
+      allCategories: "ሁሉም",
+      noMatches: "ከፍለጋዎ ጋር የሚዛመድ ዜና አልተገኘም።",
+      sampleNotice: "የደብሩ ማስታወቂያዎችና መንፈሳዊ ዜናዎች እዚህ ይቀርባሉ፤ ወቅታዊ መረጃ ለማግኘት የደብሩን አስተዳደር ያነጋግሩ።"
     },
     teachings: {
       title: "መንፈሳዊ ትምህርቶች",
@@ -463,7 +640,13 @@ export const translations = {
         communityActivities: "የማኅበረሰብ እንቅስቃሴዎች",
         churchEvents: "የቤተ ክርስቲያን ዝግጅቶች"
       },
-      sampleNotice: "የቀረቡት ፎቶግራፎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያንን ቅዱስ ሥርዓትና አምልኮት የሚያሳዩ ናሙናዎች ናቸው።"
+      sampleNotice: "የከታቤሮ ቅድስት ማርያም ቤተ ክርስቲያን ትክክለኛ ፎቶግራፍ በቀዳሚነት የቀረበ ሲሆን፣ ሌሎች ምስሎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶን ሥርዓትና ትውፊት የሚያሳዩ የናሙና ምስሎች ናቸው።",
+      officialBadge: "የደብሩ ትክክለኛ ፎቶ • ከታቤሮ",
+      representativeBadge: "የኦርቶዶክስ ሥርዓት ናሙና ምስል",
+      featuredTitle: "የከታቤሮ ቅድስት ማርያም ቤተ መቅደስ",
+      featuredSubtitle: "በከታቤሮ ቀበሌ፣ አጋሮ ወረዳ፣ ጅማ ዞን የተነሳ ፎቶግራፍ — በሙሉ መጠን ለማየት ይጫኑ።",
+      viewFullScreen: "በሙሉ መጠን ይመልከቱ",
+      keyboardHint: "ለማሸጋገር ← → ቁልፎችን ይጠቀሙ ወይም ያንሸራትቱ • ለመዝጋት Esc"
     },
     donation: {
       title: "የከታቤሮ ቅድስት ማርያም ቤተ ክርስቲያንን ይደግፉ",
@@ -487,7 +670,25 @@ export const translations = {
       step3: "የሂሳብ ባለቤቱ ስም ከቅድስት ማርያም ቤተ ክርስቲያን ስም ጋር መመሳሰሉን ያረጋግጡ።",
       step4: "የልገሳዎን መጠን በማስገባት ክፍያውን በሰላም ያጠናቅቁና ደረሰኝዎን ይያዙ።",
       notConfigured: "የከታቤሮ ቅድስት ማርያም ቤተ ክርስቲያን ይፋዊ የባንክ ሂሳብ መረጃ በአስተዳደሩ እየተረጋገጠ ነው። ክፍያ ከመፈጸምዎ በፊት እባክዎ ከጽሕፈት ቤቱ ያረጋግጡ።",
-      paymentRef: "ማስታወሻ፦ በክፍያ ማብራሪያው ላይ «ከታቤሮ ቅድስት ማርያም» እና ሙሉ ስምዎን ይጠቀሙ።"
+      paymentRef: "ማስታወሻ፦ በክፍያ ማብራሪያው ላይ «ከታቤሮ ቅድስት ማርያም» እና ሙሉ ስምዎን ይጠቀሙ።",
+      pendingStatus: "በመረጋገጥ ላይ",
+      copyPendingBtn: "የሂሳብ ቁጥር (በዝግጅት ላይ)",
+      thankYouTitle: "ስለ ቅዱስ ድጋፍዎ እናመሰግናለን",
+      thankYouVerse: "«እያንዳንዱ በልቡ እንዳሰበ ይስጥ፥ በኀዘን ወይም በግድ አይደለም፤ እግዚአብሔር በደስታ የሚሰጠውን ይወዳልና።» (፪ኛ ቆሮንቶስ ፱፥፯)",
+      otherMethods: "ተጨማሪ የልገሳ አማራጮች ወደፊት ሊጨመሩ ይችላሉ። ለበለጠ መረጃ እባክዎ ቤተ ክርስቲያኑን ያነጋግሩ።",
+      contactAdmin: "የቤተ ክርስቲያኑን አስተዳደር ያነጋግሩ",
+      building: {
+        badge: "የቤተ መቅደስ ግንባታ",
+        heading: "የእግዚአብሔርን ቤት ለማጠናቀቅ ይርዱን",
+        verse: "«የሰማዩ አምላክ ያከናውንልናል፤ እኛ ባሪያዎቹም ተነሥተን እንሠራለን።»",
+        cite: "— ነህምያ ፪፥፳",
+        p1: "በከታቤሮ፣ አጋሮ፣ ኢትዮጵያ የምትገኘው የተወደደችው የቅድስት ማርያም ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያናችን አዲስ የአምልኮ ቤት በመገንባት ላይ ትገኛለች። በእግዚአብሔር ጸጋና በማኅበረሰባችን ቁርጠኝነት ግንባታው ተጀምሮ ቢራመድም ይህን ቅዱስ ስፍራ ለማጠናቀቅ ገና ብዙ ሥራ ይቀራል።",
+        p2: "ምዕመናንን፣ ቤተሰቦችን፣ ወዳጆችንና ሁሉንም በጎ ፈቃደኞች ይህን ቅዱስ ሥራ ለማጠናቀቅ እንዲቀላቀሉን በፍቅር እንጋብዛለን።",
+        p3: "የእርስዎ ልገሳ ትልቅም ይሁን ትንሽ — መጪዎቹ ትውልዶች እግዚአብሔርን የሚያመልኩበት፣ መንፈሳዊ መመሪያ የሚያገኙበት፣ ቅዱሳት ምሥጢራትን የሚያከብሩበትና በእምነት የሚያድጉበትን ቅዱስ ስፍራ ለማጠናቀቅ ያግዛል።",
+        p4: "በእምነት፣ በፍቅርና በልግስና ተባብረን የእግዚአብሔርን ቤት እናጠናቅቅ።",
+        closing: "በፍቅር ስጡ። በእምነት ገንቡ። ለመጪዎቹ ትውልዶች ቅርስ ተዉ።",
+        cta: "የቤተ ክርስቲያን ግንባታን ይደግፉ"
+      }
     },
     contact: {
       title: "የከታቤሮ ቅድስት ማርያም ቤተ ክርስቲያንን ያግኙ",
@@ -497,10 +698,12 @@ export const translations = {
       parishOffice: "የሰበካ ጽሕፈት ቤትና ጥያቄዎች",
       callNow: "አሁን ይደውሉ",
       callPending: "ይደውሉ (በዝግጅት ላይ)",
+      phonePendingText: "ስልክ ቁጥር በመረጋገጥ ላይ ነው",
       whatsapp: "ዋትስአፕ",
       directMessaging: "የቀጥታ መልዕክት",
       chatWhatsApp: "በዋትስአፕ ያነጋግሩን",
       whatsappPending: "ዋትስአፕ (በዝግጅት ላይ)",
+      availableSoon: "በቅርቡ ይጀምራል",
       email: "ኢሜይል",
       writtenInquiries: "የጽሑፍ ጥያቄዎች",
       sendEmail: "ኢሜይል ይላኩ",
@@ -509,13 +712,16 @@ export const translations = {
       administrator: "የቤተ ክርስቲያን አስተዳዳሪ",
       timetable: "የደብሩ መርሃ ግብር",
       officeHours: "የቢሮ ሰዓታት",
+      officeHoursSchedule: "በደብሩ አስተዳደር በየሳምንቱ የሚገለጽ",
       officeHoursDesc: "የካህናት የምክርና የቢሮ አገልግሎት ሰዓት እዚህ ይገለጻል።",
       physicalAddress: "ትክክለኛ አድራሻ",
       parishLocation: "የደብሩ መገኛ (ከታቤሮ)",
       parishMap: "የደብሩ ካርታና የመገኛ አቅጣጫ (ከታቤሮ)",
       interactiveMap: "የካርታ መገኛ",
       mapPendingDesc: "በከታቤሮ የሚገኘው የደብራችን ትክክለኛ መጋጠሚያ ሲረጋገጥ ካርታው እዚህ ይለጠፋል።",
+      coordinatesPending: "ትክክለኛው መጋጠሚያ በዝግጅት ላይ ነው",
       getDirections: "በጉግል ካርታ ወደ ከታቤሮ አቅጣጫ ይመልከቱ",
+      directionsPending: "አቅጣጫ (በዝግጅት ላይ)",
       noticePlaceholder: "በከታቤሮ ለሚገኘው የቅድስት ማርያም ቤተ ክርስቲያን ይፋዊ ስልክና ትክክለኛ የካርታ መጋጠሚያ በቤተ ክርስቲያኑ አስተዳደር ተረጋግጦ ይዘመናል።",
       address: "የቤተ ክርስቲያኑ አድራሻ",
       phone: "ስልክ ቁጥር",
@@ -523,7 +729,27 @@ export const translations = {
       zone: "ዞን",
       country: "አገር",
       visitingNoticeTitle: "ወደ ቤተ መቅደስ ሲመጡ",
-      visitingNoticeText: "በኦርቶዶክሳዊ ትውፊት መሠረት ምዕመናን ሥርዓት ባለው ልብስ (ነጭ ነጠላ ለጸሎት የተለመደ ነው) እንዲለብሱ እና ወደ ቤተ መቅደሱ ሲገቡ ጫማቸውን እንዲያወልቁ በአክብሮት እናሳስባለን።"
+      visitingNoticeText: "በኦርቶዶክሳዊ ትውፊት መሠረት ምዕመናን ሥርዓት ባለው ልብስ (ነጭ ነጠላ ለጸሎት የተለመደ ነው) እንዲለብሱ እና ወደ ቤተ መቅደሱ ሲገቡ ጫማቸውን እንዲያወልቁ በአክብሮት እናሳስባለን።",
+      composer: {
+        label: "የጸሎት ጥያቄና መልዕክት",
+        title: "መልዕክት ወይም የጸሎት ጥያቄ ያዘጋጁ",
+        subtitle: "የጸሎት ጥያቄዎን፣ የምሥጢራት አገልግሎት ጥያቄዎን ወይም የድጋፍ መልዕክትዎን እዚህ በማዘጋጀት ይቅዱ ወይም በኢሜይል ይላኩ።",
+        nameLabel: "ሙሉ ስምዎ",
+        namePlaceholder: "ሙሉ ስምዎን ያስገቡ",
+        topicLabel: "የጥያቄው ዓይነት",
+        topics: {
+          prayer: "የጸሎት ጥያቄና ቡራኬ",
+          sacraments: "ጥምቀት / ተክሊል / መንፈሳዊ ምክር",
+          building: "የቤተ ክርስቲያን ግንባታ ድጋፍ",
+          general: "አጠቃላይ የደብር ጥያቄ"
+        },
+        messageLabel: "መልዕክትዎ",
+        messagePlaceholder: "የጸሎት ጥያቄዎን ወይም መልዕክትዎን እዚህ ይጻፉ...",
+        copyBtn: "መልዕክቱን ቅዳ",
+        copiedBtn: "መልዕክቱ ተቀድቷል!",
+        emailBtn: "በኢሜይል መተግበሪያ ክፈት",
+        validationError: "እባክዎ መጀመሪያ ስምዎንና መልዕክትዎን ያስገቡ።"
+      }
     },
     footer: {
       quickLinks: "ፈጣን አገናኞች",
@@ -581,7 +807,10 @@ export const translations = {
       heading: "Baga Gara Mana Kiristaanaa Qulqulleettii Maariyaam Kataaberootti Nagaan Dhuftan",
       subtext: "Ganda Kataaberoo, Aanaa Aggaaroo, Godina Jimmaatti amantaa sirrii, sagada qulqulluu fi jaalala kiristaanummaatiin tajaajila kan kennu.",
       primaryBtn: "Nu Barbaadaa",
-      secondaryBtn: "Mana Kiristaanaa Deeggaraa"
+      secondaryBtn: "Mana Kiristaanaa Deeggaraa",
+      exploreBtn: "Mana Kiristaanaa Keenya Daawwadhaa",
+      learnMoreBtn: "Dabalataan Baraa",
+      locationBadge: "Ganda Kataaberoo • Aanaa Aggaaroo • Godina Jimmaa, Itoophiyaa"
     },
     about: {
       title: "Waa'ee Mana Kiristaanaa Qulqulleettii Maariyaam",
@@ -654,7 +883,53 @@ export const translations = {
       viewContactPage: "Fuula Quunnamtii Ilaalaa",
       makeContribution: "Gumaata Kennaa",
       apostolicHeritage: "Dhaala Qulqulluu",
-      unbrokenFaith: "Amantaa Waggoota Hedduu"
+      unbrokenFaith: "Amantaa Waggoota Hedduu",
+      welcomeSection: {
+        label: "Nagaan Baga Dhuftan",
+        title: "Iddoo Qulqulluu Nagaa, Kadhannaa fi Ayyaanaa",
+        message: "Maqaa Abbaa, Kan Ilmaa, Kan Hafuura Qulqulluu Waaqa Tokko Ameen. Gara Mana Kiristaanaa Ortodoksii Tawaahidoo Qulqulleettii Maariyaam Ganda Kataaberoo, Aanaa Aggaaroo, Godina Jimmaatti nagaan dhuftan.",
+        intro: "Amantaa ergamootaa durii irratti kan hundaa'e dabriin keenya iddoo Qiddaasee Qulqulluu, kadhannaa guyyaa hunda, barnoota Mana Barumsa Sanbataa fi jaalala kiristaanummaa ti.",
+        sanctuaryCaption: "Mana Qulqullummaa Qulqulleettii Maariyaam • Kataaberoo",
+        etiquetteTitle: "Kabaja Mana Qulqullummaa",
+        supportLink: "Mana Kiristaanaa Deeggaraa"
+      },
+      aboutSection: {
+        label: "Seenaa fi Kaayyoo Keenya",
+        title: "Waa'ee Mana Kiristaanaa Qulqulleettii Maariyaam",
+        historyTitle: "Seenaa Mana Kiristaanaa",
+        spiritualTitle: "Barbaachisummaa Hafuuraa",
+        spiritualDesc: "Qurbaana Qulqulluu, Icciitiiwwan Torban, faaruu qulqulluu Qulqulluu Yaareedii fi araara Haadha keenya Qulqulleettii Maariyaamiin dabriin keenya dhaloota hundaaf madda nagaa fi abdii bara baraa ti."
+      },
+      activitiesSection: {
+        label: "Jireenya Hafuuraa Dabrii",
+        title: "Tajaajila fi Hojiiwwan Mana Kiristaanaa",
+        subtitle: "Waaqeffannaa sirnaawaa, kadhannaa guyyaa hunda, kabaja ayyaanotaa fi tokkummaa hawaasaa irratti nu waliin hirmaadhaa.",
+        worshipTitle: "Tajaajila Waaqeffannaa",
+        worshipMeta: "Dilbata fi Ayyaanota • Ganama 12:00 – 4:00",
+        worshipDesc: "Qiddaasee Qulqulluu dubbisa Macaafa Qulqulluu, faaruu Zeemaa fi Qurbaana Qulqulluun gaggeeffamu.",
+        prayerTitle: "Hojiiwwan Kadhannaa",
+        prayerMeta: "Guyyaa Hunda • Ganama fi Galgala",
+        prayerDesc: "Kadhannaa ganamaa (Kidaan fi Maahileet) fi galgalaa (Waazeemaa fi Sa'aataat) nagaafi eebba hawaasaaf.",
+        celebrationsTitle: "Ayyaanota Amantaa",
+        celebrationsMeta: "Ayyaanota Waggaa fi Ji'aa",
+        celebrationsDesc: "Kabaja ayyaanota Masqalaa, Ximqataa, Faasikaa, Maariyaam Tsiyoon, Kidaana Mihirat fi yeroo soomaa.",
+        communityTitle: "Hojiiwwan Hawaasaa",
+        communityMeta: "Dilbata • Guyyaa 4:30 – 6:30",
+        communityDesc: "Barnoota Mana Barumsa Sanbataa fi Dargaggootaa, shaakala faaruu fi gargaarsa hawaasaa."
+      },
+      gallerySection: {
+        label: "Yeroo Eebbifamaa",
+        title: "Suuraalee Mana Kiristaanaa fi Hawaasaa",
+        subtitle: "Suuraalee Mana Kiristaanaa Qulqulleettii Maariyaam Kataaberoo, ayyaanotaa fi tokkummaa hawaasaa ilaalaa.",
+        viewMoreBtn: "Suuraalee Dabalataa Ilaalaa"
+      },
+      eventsSection: {
+        label: "Kalaandara Ayyaanotaa fi Walga'ii",
+        title: "Ayyaanota Amantaa fi Hojiiwwan Dhufan",
+        subtitle: "Ayyaanota Ortodoksii, yeroo soomaa fi qophiiwwan hawaasaa dabrii keenyaa hordofaa.",
+        viewCalendarBtn: "Kalaandara Guutuu Ilaalaa",
+        viewNewsBtn: "Beeksisa Dabrii"
+      }
     },
     services: {
       title: "Tajaajiloota Qulqulluu",
@@ -689,6 +964,16 @@ export const translations = {
       calendarNotice: "Kalaandarri sirna Gi'iiz hordofa.",
       filterBy: "Calalaadhaa",
       upcomingEvents: "Ayyaanota Dhufan",
+      quickJump: "Gara Ayyaanaa:",
+      liturgicalMonth: "Ji’a Sirna Qulqulluu",
+      legendLabel: "Ibsa Halluu:",
+      clearFilter: "Hunda agarsiisi",
+      showAllInMonth: "Hunda Agarsiisi —",
+      showingFor: "Guyyaa filatame:",
+      clickDayHint: "Odeeffannoo guyyaa ilaaluuf guyyaa kamirrattiyyuu cuqaasaa",
+      recordedForMonth: "Ayyaanota ji’a kanaa:",
+      noticeTitle: "Hubachiisa Kalaandaraa",
+      noEventsMonthDesc: "Ji’a kanaaf ayyaanni galmaa’e hin jiru. Ji’oota biroo ilaalaa.",
       daysOfWeek: ["Dilbata", "Wiixata", "Kibxata", "Roobii", "Kamiisa", "Jimaata", "Sanbata"]
     },
     news: {
@@ -704,7 +989,12 @@ export const translations = {
       backToNews: "Gara Oduutti Deebi'aa",
       articleNotFound: "Barruun hin argamne",
       articleNotFoundDesc: "Barruun barbaaddan hin jiru.",
-      sampleNotice: "Beeksisni haaraan dhiyootti maxxanfama."
+      parishAuthor: "Bulchiinsa Dabrii",
+      blessingQuote: "\"Nagaanii fi eebbi hawaasa dabrii keenyaa hunda waliin haa ta'u.\"",
+      searchPlaceholder: "Beeksisa barbaadaa...",
+      allCategories: "Hunda",
+      noMatches: "Beeksisni barbaacha keessaniin walsimu hin argamne.",
+      sampleNotice: "Beeksisni dabrii fi oduun haaraan asitti maxxanfama; odeeffannoo dabalataaf waajjira dabrii qunnamaa."
     },
     teachings: {
       title: "Barnoota Hafuuraa",
@@ -740,7 +1030,13 @@ export const translations = {
         communityActivities: "Hojiiwwan Hawaasaa",
         churchEvents: "Qophiiwwan"
       },
-      sampleNotice: "Suuraaleen fakkeenyaaf kan dhiyaatani dha."
+      sampleNotice: "Suuraan qabatamaan Mana Kiristaanaa Qulqulleettii Maariyaam Kataaberoo jalqabarratti dhiyaateera; suuraaleen biroon ammoo sirna fi duudhaa Ortodoksii Tawaahidoo kan agarsiisan fakkii fakkeenyaa ti.",
+      officialBadge: "Suuraa Qabatamaa Dabrii • Kataaberoo",
+      representativeBadge: "Suuraa Fakkeenyaa Ortodoksii",
+      featuredTitle: "Mana Qulqullummaa Qulqulleettii Maariyaam Kataaberoo",
+      featuredSubtitle: "Ganda Kataaberoo, Aanaa Aggaaroo, Godina Jimmaatti kan kaafame — guutummaatti ilaaluuf cuqaasaa.",
+      viewFullScreen: "Bal’inaan Ilaalaa",
+      keyboardHint: "Fuulduraa fi duubatti deemuuf ← → ykn harkisaa • Cufuuf Esc"
     },
     donation: {
       title: "Mana Kiristaanaa Qulqulleettii Maariyaam Deeggaraa",
@@ -764,7 +1060,25 @@ export const translations = {
       step3: "Maqaa abbaa herregaa mirkaneeffadhaa.",
       step4: "Hamma qarshii murteessuun dabarsaa, nagahee qabadhaa.",
       notConfigured: "Lakkoofsi herregaa bulchiinsaan qulqullaa'aa jira.",
-      paymentRef: "Yaada: 'Maariyaam Kataaberoo' fi maqaa keessan barreessaa."
+      paymentRef: "Yaada: 'Maariyaam Kataaberoo' fi maqaa keessan barreessaa.",
+      pendingStatus: "Qulqullaa’aa Jira",
+      copyPendingBtn: "Lakkoofsa Herregaa (Qophii irra)",
+      thankYouTitle: "Deeggarsa Keessan Qulqulluuf Galatoomaa",
+      thankYouVerse: "\"Namni hundi garaa isaatti akka murteessetti haa kennu; gaddaan ykn dirqamaan miti; Waaqayyo nama gammachuun kennu ni jaallata.\" (2 Qorontos 9:7)",
+      otherMethods: "Karaaleen gumaataa dabalataa fuulduratti dabalamuu danda’u. Odeeffannoo dabalataaf mana kiristaanaa qunnamaa.",
+      contactAdmin: "Bulchiinsa Mana Kiristaanaa Qunnamaa",
+      building: {
+        badge: "Pirojektii Ijaarsa Mana Kiristaanaa",
+        heading: "Mana Waaqayyoo Xumuruuf Nu Gargaaraa",
+        verse: "\"Waaqayyo inni samii nuuf ni milkeessa; nuyi garboonni isaas kaanee ni ijaarra.\"",
+        cite: "— Nahimiyaa 2:20",
+        p1: "Manni Kiristaanaa Ortodoksii Tawaahidoo Qulqulleettii Maariyaam Ganda Kataaberoo, Aggaarootti argamtu mana waaqeffannaa haaraa ijaaraa jirti. Ayyaana Waaqayyoo fi tumsa hawaasaatiin ijaarsi jalqabamee kan adeeme ta’us bakka qulqulluu kana xumuruuf hojiin ni hafa.",
+        p2: "Amantoota, maatiiwwan, michootaa fi namoota gaarii hunda hojii qulqulluu kana xumuruuf akka nu waliin hirmaattan jaalalaan isin affeerra.",
+        p3: "Gumaanni keessan xiqqaa fi guddaan dhaloonni dhufu Waaqayyoon itti waaqeffatu, gorsa hafuuraa itti argatuu fi icciitiiwwan qulqullaa’oo itti kabaju xumuruuf gargaara.",
+        p4: "Amantaa, jaalalaa fi arjummaan waliin taanee mana Waaqayyoo haa xumurru.",
+        closing: "Jaalalaan kennaa. Amantaan ijaaraa. Dhaloota dhufuuf dhaala gaarii kaa’aa.",
+        cta: "Ijaarsa Mana Kiristaanaa Deeggaraa"
+      }
     },
     contact: {
       title: "Mana Kiristaanaa Qulqulleettii Maariyaam Quunnamtii",
@@ -774,10 +1088,12 @@ export const translations = {
       parishOffice: "Waajjira Mana Kiristaanaa",
       callNow: "Amma Bilbilaa",
       callPending: "Bilbilaa (Qophii irra)",
+      phonePendingText: "Lakkoofsi bilbilaa qulqullaa’aa jira",
       whatsapp: "WhatsApp",
       directMessaging: "Ergaa Kallattii",
       chatWhatsApp: "WhatsApp irratti nu haasofsiisaa",
       whatsappPending: "WhatsApp (Qophii irra)",
+      availableSoon: "Dhiyootti ni jalqaba",
       email: "Iimeeyilii",
       writtenInquiries: "Ergaa Barreeffamaa",
       sendEmail: "Iimeeyilii Ergaa",
@@ -786,13 +1102,16 @@ export const translations = {
       administrator: "Bulchaa Mana Kiristaanaa",
       timetable: "Sagantaa Waajjiraa",
       officeHours: "Sa'aatii Hojii",
+      officeHoursSchedule: "Torbaniin bulchiinsaan kan beeksifamu",
       officeHoursDesc: "Gorsi lubootaa fi tajaajilli waajjiraa asitti dhiyaata.",
       physicalAddress: "Teessoo Qabatamaa",
       parishLocation: "Bakka Argamaa (Kataaberoo)",
       parishMap: "Kaartaa fi Kallattii (Kataaberoo)",
       interactiveMap: "Kaartaa",
       mapPendingDesc: "Kaartaan bakka qabatamaa dhiyootti dhiyaata.",
+      coordinatesPending: "Bakki Sirriin Qophii Irra Jira",
       getDirections: "Kaartaa Google irratti ilaalaa",
+      directionsPending: "Kallattii (Qophii irra)",
       noticePlaceholder: "Bilbilli fi kaartaan sirriin dhiyootti ni haaromsama.",
       address: "Teessoo Mana Kiristaanaa",
       phone: "Lakkoofsa Bilbilaa",
@@ -800,7 +1119,27 @@ export const translations = {
       zone: "Godina",
       country: "Biyya",
       visitingNoticeTitle: "Yeroo Dhufan",
-      visitingNoticeText: "Uffata sirrii uffatanii dhufuun kabaja mana qulqullummaati."
+      visitingNoticeText: "Uffata sirrii uffatanii dhufuun kabaja mana qulqullummaati.",
+      composer: {
+        label: "Gaaffii Kadhannaa fi Ergaa",
+        title: "Ergaa ykn Gaaffii Kadhannaa Qopheessaa",
+        subtitle: "Gaaffii kadhannaa, gorsa lubootaa ykn ergaa deeggarsaa qopheessitanii koppii gochuun ykn iimeeyiliin erguu dandeessu.",
+        nameLabel: "Maqaa Guutuu Keessan",
+        namePlaceholder: "Maqaa keessan barreessaa",
+        topicLabel: "Mata Duree Ergaa",
+        topics: {
+          prayer: "Gaaffii Kadhannaa fi Eebbaa",
+          sacraments: "Cuuphaa / Fuudhaa fi Heeruma / Gorsa",
+          building: "Deeggarsa Ijaarsa Mana Kiristaanaa",
+          general: "Gaaffii Waliigalaa"
+        },
+        messageLabel: "Ergaa Keessan",
+        messagePlaceholder: "Gaaffii kadhannaa ykn ergaa luboota dabriif qabdan barreessaa...",
+        copyBtn: "Ergaa Koppii Godhaa",
+        copiedBtn: "Ergaan Koppii Ta’eera!",
+        emailBtn: "Appii Iimeeyiliin Banaa",
+        validationError: "Maaloo jalqaba maqaa fi ergaa keessan galchaa."
+      }
     },
     footer: {
       quickLinks: "Liinkiiwwan Saffisaa",

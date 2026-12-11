@@ -11,6 +11,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedField } from '../utils';
 
 // Map icon string names (case-insensitive) to Lucide icon components
 const ICON_MAP = {
@@ -27,30 +28,18 @@ const ICON_MAP = {
 
 /**
  * ServiceCard Component
- * 
+ *
  * Displays liturgical service or prayer meeting details with custom icon,
- * schedule timing, and gold border-top accent with full multi-language support.
+ * schedule timing, and gold border-top accent with full multi-language support (en, am, om).
  */
-export default function ServiceCard({
-  name,
-  nameAmharic,
-  day,
-  dayAmharic,
-  time,
-  timeAmharic,
-  description,
-  descriptionAmharic,
-  icon,
-}) {
+export default function ServiceCard({ icon, ...service }) {
   const { currentLanguage } = useLanguage();
-  const isAmharic = currentLanguage === 'am';
 
-  const displayName = isAmharic && nameAmharic ? nameAmharic : name;
-  const displayDay = isAmharic && dayAmharic ? dayAmharic : day;
-  const displayTime = isAmharic && timeAmharic ? timeAmharic : time;
-  const displayDescription = isAmharic && descriptionAmharic ? descriptionAmharic : description;
+  const displayName = getLocalizedField(service, 'name', currentLanguage);
+  const displayDay = getLocalizedField(service, 'day', currentLanguage);
+  const displayTime = getLocalizedField(service, 'time', currentLanguage);
+  const displayDescription = getLocalizedField(service, 'description', currentLanguage);
 
-  // Resolve icon component dynamically with Church as fallback
   const normalizedIconKey = typeof icon === 'string' ? icon.toLowerCase().replace(/[-_\s]/g, '') : '';
   const IconComponent = ICON_MAP[normalizedIconKey] || Church;
 
@@ -70,16 +59,16 @@ export default function ServiceCard({
 
       {/* Day and Time info with Calendar and Clock icons */}
       {(displayDay || displayTime) && (
-        <div className="space-y-2 text-sm text-charcoal/75 mb-4 py-3 border-y border-gray-100">
+        <div className="space-y-2 text-sm text-charcoal/80 mb-4 py-3 border-y border-gray-100">
           {displayDay && (
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-gold flex-shrink-0" aria-hidden="true" />
+              <Calendar className="w-4 h-4 text-gold-dark flex-shrink-0" aria-hidden="true" />
               <span className="font-medium">{displayDay}</span>
             </div>
           )}
           {displayTime && (
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-gold flex-shrink-0" aria-hidden="true" />
+              <Clock className="w-4 h-4 text-gold-dark flex-shrink-0" aria-hidden="true" />
               <span>{displayTime}</span>
             </div>
           )}
@@ -97,3 +86,4 @@ export default function ServiceCard({
 }
 
 export { ServiceCard };
+

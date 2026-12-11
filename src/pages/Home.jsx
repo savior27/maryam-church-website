@@ -1,5 +1,6 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import churchImage from "../images/photo_2026-10-24_21-55-15.jpg";
+import churchImage from '../images/photo_2026-10-24_21-55-15.jpg';
 import {
   ArrowRight,
   CheckCircle,
@@ -8,60 +9,142 @@ import {
   ExternalLink,
   Sparkles,
   Church,
+  Sun,
+  Star,
+  Users,
+  Target,
+  Eye,
+  BookOpen,
+  Calendar,
+  Images,
+  Compass,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useInView, useDocumentTitle } from '../hooks';
 import churchConfig from '../data/churchConfig';
-import services from '../data/services';
-import news from '../data/news';
+import events from '../data/events';
+import { galleryItems } from '../data/gallery';
 import SectionHeading from '../components/SectionHeading';
-import ServiceCard from '../components/ServiceCard';
-import NewsCard from '../components/NewsCard';
-import ContactCard from '../components/ContactCard';
-import { isPlaceholder, getDirectionsLink } from '../utils';
+import EventCard from '../components/EventCard';
+import ImageWithFallback from '../components/ImageWithFallback';
+import EthiopianCrossIcon from '../components/EthiopianCrossIcon';
+import {
+  isPlaceholder,
+  getDirectionsLink,
+  getLocalizedAddress,
+  getLocalizedChurchName,
+  getLocalizedField,
+} from '../utils';
 
 /**
- * Home Page Component
- * 
- * The primary landing page for the Ethiopian Orthodox Tewahedo Church website.
- * Features Hero section, About preview, Services preview, News preview,
- * Contact & Location, and Call-to-action for donations.
- * Fully localized with immediate language switching support.
+ * Redesigned Home Page Component
+ *
+ * Sections:
+ * 1. Header (global layout)
+ * 2. Hero (church name, spiritual welcome, Explore Our Church & Learn More CTAs)
+ * 3. Welcome (welcome message, introduction, authentic sanctuary photo, Ketabero address)
+ * 4. About (church history, mission & vision, spiritual importance)
+ * 5. Church Activities (worship services, prayer activities, religious celebrations, community activities)
+ * 6. Gallery Preview (6-image grid with hover overlays + View More Gallery button)
+ * 7. Events (upcoming religious celebrations & activities + Calendar / News links)
+ * 8. Footer (global layout)
  */
 export default function Home() {
   const { t, currentLanguage } = useLanguage();
   useDocumentTitle(t('nav.home') || 'Home');
 
-  // Scroll animation hooks for each section
-  const [aboutRef, aboutInView] = useInView({ threshold: 0.15 });
-  const [servicesRef, servicesInView] = useInView({ threshold: 0.1 });
-  const [newsRef, newsInView] = useInView({ threshold: 0.1 });
-  const [contactRef, contactInView] = useInView({ threshold: 0.1 });
-  const [ctaRef, ctaInView] = useInView({ threshold: 0.15 });
+  const [welcomeRef, welcomeInView] = useInView({ threshold: 0.1 });
+  const [aboutRef, aboutInView] = useInView({ threshold: 0.1 });
+  const [activitiesRef, activitiesInView] = useInView({ threshold: 0.1 });
+  const [galleryRef, galleryInView] = useInView({ threshold: 0.1 });
+  const [eventsRef, eventsInView] = useInView({ threshold: 0.1 });
 
-  // Preview data subsets
-  const previewServices = services.slice(0, 3);
-  const previewNews = news.slice(0, 3);
-
-  // Address and map helpers
+  const localizedChurchName = getLocalizedChurchName(churchConfig, currentLanguage);
   const address = churchConfig.address || {};
   const map = churchConfig.map || {};
   const isAddressPlaceholder = isPlaceholder(address.full);
+  const localizedAddress = getLocalizedAddress(address, currentLanguage);
   const directionsUrl =
     map.googleMapsUrl || (!isAddressPlaceholder ? getDirectionsLink(address.full) : null);
+
+  // Curated 6 gallery items (starting with authentic Ketabero church photo)
+  const previewGallery = useMemo(() => galleryItems.slice(0, 6), []);
+
+  // Prioritize upcoming/ongoing events from today, falling back to remaining annual highlights
+  const upcomingEvents = useMemo(() => {
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+      now.getDate()
+    ).padStart(2, '0')}`;
+    const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+    const futureOrActive = sorted.filter((e) => (e.endDate || e.date) >= todayStr);
+    const past = sorted.filter((e) => (e.endDate || e.date) < todayStr);
+    return [...futureOrActive, ...past].slice(0, 4);
+  }, []);
+
+  const activityCards = [
+    {
+      key: 'worship',
+      title: t('home.activitiesSection.worshipTitle') || 'Worship Services',
+      meta: t('home.activitiesSection.worshipMeta') || 'Sundays & Feasts • 6:00 AM – 10:00 AM',
+      description:
+        t('home.activitiesSection.worshipDesc') ||
+        'The central Divine Liturgy (Qeddase) with Holy Scripture readings, sacred Zema hymns, and Holy Communion.',
+      icon: Church,
+      accentTop: 'border-t-burgundy',
+      iconBg: 'bg-burgundy/10 text-burgundy group-hover:bg-burgundy group-hover:text-gold',
+      badgeBg: 'bg-burgundy/10 text-burgundy',
+    },
+    {
+      key: 'prayer',
+      title: t('home.activitiesSection.prayerTitle') || 'Prayer Activities',
+      meta: t('home.activitiesSection.prayerMeta') || 'Daily • Dawn & Twilight',
+      description:
+        t('home.activitiesSection.prayerDesc') ||
+        'Morning Kidan & Mahlet and Evening Wazema & Seataat prayers lifting our parish in peace.',
+      icon: Sun,
+      accentTop: 'border-t-gold',
+      iconBg: 'bg-gold/15 text-gold-dark group-hover:bg-gold-dark group-hover:text-white',
+      badgeBg: 'bg-gold/15 text-gold-dark',
+    },
+    {
+      key: 'celebrations',
+      title: t('home.activitiesSection.celebrationsTitle') || 'Religious Celebrations',
+      meta: t('home.activitiesSection.celebrationsMeta') || 'Annual & Monthly Feast Days',
+      description:
+        t('home.activitiesSection.celebrationsDesc') ||
+        'Solemn commemorations of Meskel, Timkat, Fasika, Hidar Tsion, Kidane Mehret, and canonical fasts.',
+      icon: Star,
+      accentTop: 'border-t-green-deep',
+      iconBg: 'bg-green-deep/10 text-green-deep group-hover:bg-green-deep group-hover:text-gold-light',
+      badgeBg: 'bg-green-deep/10 text-green-deep',
+    },
+    {
+      key: 'community',
+      title: t('home.activitiesSection.communityTitle') || 'Community Activities',
+      meta: t('home.activitiesSection.communityMeta') || 'Sundays • 10:30 AM – 12:30 PM',
+      description:
+        t('home.activitiesSection.communityDesc') ||
+        'Sunday School & Youth Ministry biblical instruction, Zema choir training, and benevolent outreach.',
+      icon: Users,
+      accentTop: 'border-t-burgundy-light',
+      iconBg: 'bg-burgundy/10 text-burgundy group-hover:bg-burgundy group-hover:text-gold',
+      badgeBg: 'bg-burgundy/10 text-burgundy',
+    },
+  ];
 
   return (
     <div className="bg-ivory min-h-screen">
       {/* =========================================================================
-          HERO SECTION
+          2. HERO SECTION
           ========================================================================= */}
       <section
-        className="relative min-h-screen flex items-center justify-center text-center overflow-hidden bg-charcoal"
+        className="relative min-h-[100svh] flex items-center justify-center text-center overflow-hidden bg-charcoal pt-20"
         aria-label="Welcome Hero"
       >
-        {/* Background Image with Dark & Burgundy Overlay */}
+        {/* Atmospheric Sanctuary Background */}
         <div
-          className="absolute inset-0 bg-cover bg-center sm:bg-center bg-[center_top] transition-transform duration-1000 ease-out"
+          className="hero-bg-responsive absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-1000 ease-out"
           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1548407260-da850faa41e8?w=1920&q=80')",
@@ -70,106 +153,122 @@ export default function Home() {
           aria-label="Ethiopian Orthodox Church sanctuary with sacred candlelight"
         />
 
-        {/* Dual Layer Dark & Burgundy Overlay for Contrast */}
-        <div className="absolute inset-0 bg-black/55 bg-gradient-to-t from-charcoal via-black/50 to-burgundy-dark/70" />
+        {/* Deep Burgundy, Dark Green & Charcoal Layered Scrim */}
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-burgundy-dark/80 via-black/55 to-charcoal/95"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(36,75,60,0.28),transparent_65%)]"
+          aria-hidden="true"
+        />
 
-        {/* Centered Hero Content */}
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex flex-col items-center justify-center">
-          {/* Small Top Label */}
-          <div className="animate-fade-in-up">
-            <span className="inline-block text-gold text-xs sm:text-sm font-semibold uppercase tracking-widest font-body px-4 py-1.5 rounded-full bg-gold/15 border border-gold/30 mb-3 backdrop-blur-sm">
-              {t('hero.label') || 'ETHIOPIAN ORTHODOX TEWAHEDO CHURCH'}
+        {/* Hero Content */}
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 flex flex-col items-center">
+          {/* Sacred Cross Crest + Location Badge */}
+          <div className="animate-fade-in-up flex flex-col items-center gap-3 mb-3 sm:mb-4">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-burgundy/90 text-gold border-2 border-gold/80 flex items-center justify-center shadow-xl">
+              <EthiopianCrossIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+            </div>
+            <span className="inline-flex items-center gap-1.5 sm:gap-2 text-gold-light text-[11px] sm:text-sm font-semibold uppercase tracking-wider sm:tracking-widest font-body px-3.5 sm:px-4 py-1.5 rounded-full bg-green-deep/65 border border-gold/40 backdrop-blur-sm shadow-sm max-w-full">
+              <MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0" aria-hidden="true" />
+              <span className="leading-snug">
+                {t('hero.locationBadge') || 'Ketabero Kebele • Agaro Woreda • Jimma Zone, Ethiopia'}
+              </span>
             </span>
           </div>
 
-          {/* Gold Decorative Divider Line */}
+          {/* Ornamental Gold Divider */}
           <div
-            className="animate-fade-in-up animation-delay-100 w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent rounded-full mx-auto my-3"
+            className="animate-fade-in-up animation-delay-100 w-24 sm:w-28 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent rounded-full mx-auto my-2"
             aria-hidden="true"
           />
 
-          {/* Main Heading */}
-          <h1 className="animate-fade-in-up animation-delay-200 font-heading text-4xl sm:text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight my-4 drop-shadow-md">
-            {t('hero.heading') || 'Welcome to Our Church'}
+          {/* Prominent Church Name */}
+          <h1 className="animate-fade-in-up animation-delay-200 font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.15] my-3 sm:my-4 drop-shadow-lg max-w-4xl">
+            {localizedChurchName}
           </h1>
 
-          {/* Subtitle Text */}
-          <p className="animate-fade-in-up animation-delay-300 text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto font-body leading-relaxed mb-10 drop-shadow">
+          {/* Short Spiritual Welcome Message */}
+          <p className="animate-fade-in-up animation-delay-300 text-sm sm:text-lg md:text-xl text-ivory/90 max-w-2xl mx-auto font-body leading-relaxed mb-8 sm:mb-10 drop-shadow">
             {t('hero.subtext') ||
-              'Preserving ancient Christian faith, holy traditions, and communal spiritual life rooted in centuries of apostolic devotion.'}
+              'A sacred sanctuary preserving ancient apostolic faith, holy sacraments, and loving Christian fellowship in Ketabero Kebele, Agaro Woreda, Jimma Zone, Ethiopia.'}
           </p>
 
-          {/* Call to Action Buttons */}
-          <div className="animate-fade-in-up animation-delay-400 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-            {/* Primary Button */}
+          {/* Two Primary Action Buttons: Explore Our Church & Learn More */}
+          <div className="animate-fade-in-up animation-delay-400 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto max-w-sm sm:max-w-none">
+            <a
+              href="#welcome"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-dark text-charcoal hover:text-white font-bold rounded-full px-7 sm:px-8 py-3.5 sm:py-4 transition-all duration-300 shadow-xl hover:shadow-gold/30 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal text-sm sm:text-base"
+            >
+              <Compass className="w-5 h-5" aria-hidden="true" />
+              <span>{t('hero.exploreBtn') || 'Explore Our Church'}</span>
+            </a>
+
             <Link
               to="/about"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold rounded-full px-8 py-4 transition-all duration-300 shadow-lg hover:shadow-gold/30 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-gold/80 bg-burgundy/40 hover:bg-burgundy text-white font-semibold rounded-full px-7 sm:px-8 py-3.5 sm:py-4 backdrop-blur-sm transition-all duration-300 shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-charcoal text-sm sm:text-base"
             >
-              <span>{t('hero.primaryBtn') || 'Discover Our Church'}</span>
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
-            </Link>
-
-            {/* Secondary Button */}
-            <Link
-              to="/donations"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-white text-white font-semibold rounded-full px-8 py-4 hover:bg-white/15 transition-all duration-300 shadow-md hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
-            >
-              <Heart className="w-5 h-5 text-gold-light" aria-hidden="true" />
-              <span>{t('hero.secondaryBtn') || 'Support Our Church'}</span>
+              <span>{t('hero.learnMoreBtn') || 'Learn More'}</span>
+              <ArrowRight className="w-5 h-5 text-gold-light" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        {/* Decorative Bottom Fade Transition */}
+        {/* Bottom Soft Cream Fade */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-ivory to-transparent pointer-events-none"
+          className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-ivory to-transparent pointer-events-none"
           aria-hidden="true"
         />
       </section>
 
       {/* =========================================================================
-          ABOUT PREVIEW SECTION
+          3. WELCOME SECTION
           ========================================================================= */}
       <section
-        ref={aboutRef}
-        className="bg-ivory py-20 md:py-28"
-        aria-labelledby="about-preview-heading"
+        id="welcome"
+        ref={welcomeRef}
+        className="bg-ivory py-20 md:py-28 scroll-mt-20"
+        aria-labelledby="welcome-heading"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column: Image with rounded corners & shadow */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            {/* Authentic St. Mary Church Photo */}
             <div
-              className={`lg:col-span-5 transition-all duration-700 ${
-                aboutInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
+              className={`lg:col-span-5 ${
+                welcomeInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
               }`}
             >
               <div className="relative group">
-                {/* Decorative border frame accent */}
                 <div
-                  className="absolute -inset-2 bg-gradient-to-tr from-gold/30 to-burgundy/20 rounded-2xl blur-sm group-hover:blur transition-all duration-300 -z-10"
+                  className="absolute -inset-3 bg-gradient-to-tr from-burgundy/25 via-gold/30 to-green-deep/25 rounded-3xl blur-sm group-hover:blur transition-all duration-300 -z-10"
                   aria-hidden="true"
                 />
 
-                <img
-                  src={churchImage}
-                  alt="Ancient church cross and holy sanctuary"
-                  className="w-full h-auto object-contain rounded-2xl shadow-xl border-4 border-white"
-                  loading="lazy"
-                />
+                <div className="overflow-hidden rounded-2xl shadow-2xl border-4 border-white bg-charcoal">
+                  <img
+                    src={churchImage}
+                    alt={
+                      t('home.welcomeSection.sanctuaryCaption') ||
+                      'St. Mary Ethiopian Orthodox Tewahedo Church in Ketabero'
+                    }
+                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </div>
 
-                {/* Floating badge */}
-                <div className="absolute bottom-4 left-4 right-4 bg-charcoal/90 backdrop-blur-md text-white p-4 rounded-xl border border-gold/40 shadow-lg">
+                {/* Sanctuary Caption: docked cleanly below photo on mobile, floating overlay on sm+ */}
+                <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 bg-charcoal/95 sm:bg-charcoal/90 backdrop-blur-md text-white p-3.5 sm:p-4 rounded-xl border border-gold/50 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold flex-shrink-0">
-                      <Church className="w-5 h-5" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-full bg-green-deep text-gold flex items-center justify-center border border-gold/40 flex-shrink-0">
+                      <EthiopianCrossIcon className="w-5 h-5" />
                     </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-wider text-gold font-semibold">
+                    <div className="min-w-0">
+                      <p className="text-[11px] uppercase tracking-wider text-gold font-semibold">
                         {t('home.apostolicHeritage') || 'Apostolic Heritage'}
                       </p>
-                      <p className="text-sm font-heading font-medium text-ivory">
-                        {t('home.unbrokenFaith') || 'Centuries of Unbroken Orthodox Faith'}
+                      <p className="text-sm font-heading font-semibold text-ivory truncate">
+                        {t('home.welcomeSection.sanctuaryCaption') || 'St. Mary Sanctuary • Ketabero, Agaro'}
                       </p>
                     </div>
                   </div>
@@ -177,90 +276,79 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column: Text & Features */}
+            {/* Welcome Message & Short Introduction */}
             <div
-              className={`lg:col-span-7 transition-all duration-700 animation-delay-200 ${
-                aboutInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
+              className={`lg:col-span-7 ${
+                welcomeInView ? 'animate-fade-in-up animation-delay-200 opacity-100' : 'opacity-0 translate-y-8'
               }`}
             >
               <SectionHeading
-                label={t('about.title') || 'About Our Church'}
-                title={t('home.aboutPreviewTitle') || 'A Spiritual Sanctuary of Ancient Apostolic Faith'}
-                subtitle={
-                  t('about.subtitle') ||
-                  'Preserving ancient Christian faith, holy traditions, and communal spiritual life rooted in centuries of apostolic devotion.'
-                }
+                label={t('home.welcomeSection.label') || 'Welcome in Christ'}
+                title={t('home.welcomeSection.title') || 'A Sacred Home of Peace, Prayer & Grace'}
                 align="left"
                 className="mb-6"
               />
 
-              <p className="text-charcoal/80 text-base md:text-lg leading-relaxed mb-6">
-                {t('home.aboutPreviewDesc') ||
-                  "The Ethiopian Orthodox Tewahedo Church is one of the world's oldest Christian communions, carrying the sacred fire of apostolic tradition, devout prayer, and profound biblical wisdom across generations."}
+              <p className="text-burgundy font-heading text-lg sm:text-xl font-semibold leading-relaxed mb-4 border-l-4 border-gold pl-4 bg-white/70 py-3 pr-4 rounded-r-xl shadow-2xs">
+                {t('home.welcomeSection.message') ||
+                  'In the name of the Father, and of the Son, and of the Holy Spirit, One God, Amen. We warmly welcome you to St. Mary Ethiopian Orthodox Tewahedo Church in Ketabero Kebele, Agaro Woreda, Jimma Zone.'}
               </p>
 
-              {/* Four Bullet Points with CheckCircle icons */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
-                <div className="flex items-start gap-3 bg-white/70 p-3.5 rounded-xl border border-gray-100 shadow-sm">
-                  <CheckCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <h4 className="font-semibold text-charcoal text-sm sm:text-base">
-                      {t('home.bullets.faith') || 'Faith & Tradition'}
-                    </h4>
-                    <p className="text-xs text-charcoal/70 mt-0.5">
-                      {t('home.bullets.faithDesc') || 'Rooted in canonical liturgy and ancient doctrine'}
-                    </p>
-                  </div>
+              <p className="text-charcoal/85 text-base md:text-lg leading-relaxed mb-6">
+                {t('home.welcomeSection.intro') ||
+                  'Rooted in the ancient apostolic faith of Ethiopia, our parish serves as a sanctuary of Divine Liturgy (Qeddase), daily canonical prayer, Sunday School formation, and compassionate Christian love for families, youth, and visitors alike.'}
+              </p>
+
+              {/* Real Parish Address & Sanctuary Etiquette Box */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <div className="bg-white rounded-xl p-4 border border-gray-100 border-t-2 border-t-green-deep shadow-2xs">
+                  <p className="text-xs uppercase tracking-wider font-semibold text-green-deep mb-1 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" />
+                    <span>{t('contact.address') || 'Church Address'}</span>
+                  </p>
+                  <p className="text-sm font-medium text-charcoal leading-snug mb-2">
+                    {localizedAddress}
+                  </p>
+                  {directionsUrl && (
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-burgundy hover:text-gold-dark transition-colors"
+                    >
+                      <span>{t('home.getDirectionsMaps') || 'Get Directions on Google Maps'}</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
 
-                <div className="flex items-start gap-3 bg-white/70 p-3.5 rounded-xl border border-gray-100 shadow-sm">
-                  <CheckCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <h4 className="font-semibold text-charcoal text-sm sm:text-base">
-                      {t('home.bullets.community') || 'Community & Fellowship'}
-                    </h4>
-                    <p className="text-xs text-charcoal/70 mt-0.5">
-                      {t('home.bullets.communityDesc') || 'Welcoming families, youth, and all in love'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-white/70 p-3.5 rounded-xl border border-gray-100 shadow-sm">
-                  <CheckCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <h4 className="font-semibold text-charcoal text-sm sm:text-base">
-                      {t('home.bullets.spiritual') || 'Spiritual Growth'}
-                    </h4>
-                    <p className="text-xs text-charcoal/70 mt-0.5">
-                      {t('home.bullets.spiritualDesc') || 'Holy sacraments, fasting guidance, and prayer'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 bg-white/70 p-3.5 rounded-xl border border-gray-100 shadow-sm">
-                  <CheckCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <h4 className="font-semibold text-charcoal text-sm sm:text-base">
-                      {t('home.bullets.heritage') || 'Cultural Heritage'}
-                    </h4>
-                    <p className="text-xs text-charcoal/70 mt-0.5">
-                      {t('home.bullets.heritageDesc') || "Saint Yared's sacred chants, art, and wisdom"}
-                    </p>
-                  </div>
+                <div className="bg-white rounded-xl p-4 border border-gray-100 border-t-2 border-t-burgundy shadow-2xs">
+                  <p className="text-xs uppercase tracking-wider font-semibold text-burgundy mb-1 flex items-center gap-1.5">
+                    <Church className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" />
+                    <span>{t('home.welcomeSection.etiquetteTitle') || 'Sanctuary Etiquette'}</span>
+                  </p>
+                  <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                    {t('home.dressCodeNotice') ||
+                      'In keeping with holy Ethiopian Orthodox tradition, visitors are kindly encouraged to dress modestly (white Netela or shawls are customary for prayer). Shoes are removed before entering the holy sanctuary floor.'}
+                  </p>
                 </div>
               </div>
 
-              {/* Learn More Button */}
-              <div className="pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-5">
                 <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 text-gold-dark hover:text-gold font-semibold text-base sm:text-lg group transition-colors"
+                  to="/donations"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-light text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <span>{t('about.learnMore') || 'Learn More'}</span>
-                  <ArrowRight
-                    className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1 text-gold"
-                    aria-hidden="true"
-                  />
+                  <Heart className="w-4 h-4 text-gold fill-current" aria-hidden="true" />
+                  <span>{t('home.welcomeSection.supportLink') || 'Support Our Church'}</span>
+                </Link>
+
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-1.5 px-6 py-3 sm:px-2 sm:py-2 rounded-full sm:rounded-none border border-green-deep/30 sm:border-0 text-sm font-semibold text-green-deep hover:text-burgundy transition-colors group"
+                >
+                  <span>{t('nav.contact') || 'Contact Us'}</span>
+                  <ArrowRight className="w-4 h-4 text-gold-dark group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -269,50 +357,193 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          SERVICES PREVIEW SECTION
+          4. ABOUT SECTION (History, Mission & Vision, Spiritual Importance)
           ========================================================================= */}
       <section
-        ref={servicesRef}
-        className="bg-white py-20 md:py-28 border-t border-gray-100"
-        aria-labelledby="services-preview-heading"
+        id="about"
+        ref={aboutRef}
+        className="bg-white py-20 md:py-28 border-y border-ivory-dark"
+        aria-labelledby="about-section-heading"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            label={t('home.servicesLabel') || 'Liturgical Life'}
-            title={t('services.title') || 'Our Services'}
+            label={t('home.aboutSection.label') || 'Heritage, Faith & Purpose'}
+            title={t('home.aboutSection.title') || 'About St. Mary Church'}
             subtitle={
-              t('services.subtitle') ||
-              'Join us in holy liturgy, communal prayer, and sacred celebrations throughout the week'
+              t('about.subtitle') ||
+              'A sacred parish keeping ancient apostolic faith alive in Ketabero Kebele, Agaro Woreda'
             }
           />
 
-          {/* Grid of First 3 Services */}
           <div
-            className={`grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 transition-all duration-700 ${
-              servicesInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
+            className={`space-y-8 ${
+              aboutInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
             }`}
           >
-            {previewServices.map((service) => (
-              <ServiceCard
-                key={service.id}
-                name={service.name}
-                nameAmharic={service.nameAmharic}
-                day={service.day}
-                dayAmharic={service.dayAmharic}
-                time={service.time}
-                timeAmharic={service.timeAmharic}
-                description={service.description}
-                descriptionAmharic={service.descriptionAmharic}
-                icon={service.icon}
-              />
-            ))}
+            {/* Church History + Spiritual Importance */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-7 bg-ivory rounded-2xl p-6 sm:p-8 border border-ivory-dark border-l-4 border-l-burgundy shadow-2xs">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-burgundy text-gold flex items-center justify-center flex-shrink-0">
+                    <BookOpen className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-heading text-2xl font-bold text-charcoal">
+                    {t('home.aboutSection.historyTitle') || 'Church History'}
+                  </h3>
+                </div>
+                <div className="space-y-3 text-charcoal/85 text-sm sm:text-base leading-relaxed">
+                  <p>{t('about.storyP1')}</p>
+                  <p>{t('about.storyP3')}</p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 bg-green-deep text-ivory rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden flex flex-col justify-between">
+                <div
+                  className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-gold/10 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-gold/20 text-gold flex items-center justify-center flex-shrink-0">
+                      <Sparkles className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-heading text-2xl font-bold text-white">
+                      {t('home.aboutSection.spiritualTitle') || 'Spiritual Importance'}
+                    </h3>
+                  </div>
+                  <p className="text-ivory/90 text-sm sm:text-base leading-relaxed mb-6">
+                    {t('home.aboutSection.spiritualDesc') ||
+                      'Centered on the Holy Eucharist (Qurbana), the Seven Sacred Mysteries, the heavenly chants of Saint Yared, and the intercession of the Holy Virgin Saint Mary, our sanctuary nurtures eternal hope, repentance, and unity across generations.'}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 pt-4 border-t border-white/15 text-xs">
+                  <div className="flex items-center gap-1.5 text-gold-light">
+                    <CheckCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span>{t('home.bullets.faith') || 'Faith & Tradition'}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-gold-light">
+                    <CheckCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span>{t('home.bullets.spiritual') || 'Spiritual Growth'}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-gold-light">
+                    <CheckCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span>{t('home.bullets.heritage') || 'Cultural Heritage'}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-gold-light">
+                    <CheckCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span>{t('home.bullets.community') || 'Fellowship'}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Mission & Vision Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              <div className="bg-ivory/70 rounded-2xl p-6 sm:p-8 border border-ivory-dark border-t-4 border-t-burgundy shadow-2xs hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center flex-shrink-0">
+                    <Target className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-heading text-2xl font-bold text-charcoal">
+                    {t('about.mission') || 'Our Mission'}
+                  </h3>
+                </div>
+                <p className="text-charcoal/85 text-sm sm:text-base leading-relaxed">
+                  {t('about.missionDesc')}
+                </p>
+              </div>
+
+              <div className="bg-ivory/70 rounded-2xl p-6 sm:p-8 border border-ivory-dark border-t-4 border-t-green-deep shadow-2xs hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-green-deep/10 text-green-deep flex items-center justify-center flex-shrink-0">
+                    <Eye className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-heading text-2xl font-bold text-charcoal">
+                    {t('about.vision') || 'Our Vision'}
+                  </h3>
+                </div>
+                <p className="text-charcoal/85 text-sm sm:text-base leading-relaxed">
+                  {t('about.visionDesc')}
+                </p>
+              </div>
+            </div>
+
+            <div className="text-center pt-2">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 text-burgundy hover:text-gold-dark font-semibold text-base group transition-colors"
+              >
+                <span>{t('about.learnMore') || 'Learn More'}</span>
+                <ArrowRight
+                  className="w-4 h-4 text-gold-dark transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          5. CHURCH ACTIVITIES SECTION
+          ========================================================================= */}
+      <section
+        id="activities"
+        ref={activitiesRef}
+        className="bg-ivory py-20 md:py-28"
+        aria-labelledby="activities-heading"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label={t('home.activitiesSection.label') || 'Sacred Parish Life'}
+            title={t('home.activitiesSection.title') || 'Church Activities & Worship'}
+            subtitle={
+              t('home.activitiesSection.subtitle') ||
+              'Participate in the living liturgical rhythm, prayer gatherings, feast commemorations, and charitable outreach of our parish.'
+            }
+          />
+
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 ${
+              activitiesInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {activityCards.map((card) => {
+              const IconComp = card.icon;
+              return (
+                <div
+                  key={card.key}
+                  className={`group bg-white rounded-2xl p-6 border border-gray-100 border-t-4 ${card.accentTop} shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col`}
+                >
+                  <div
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-colors duration-300 ${card.iconBg}`}
+                  >
+                    <IconComp className="w-6 h-6" aria-hidden="true" />
+                  </div>
+
+                  <h3 className="font-heading text-xl font-bold text-charcoal mb-2 group-hover:text-burgundy transition-colors">
+                    {card.title}
+                  </h3>
+
+                  <span
+                    className={`inline-block self-start text-[11px] font-semibold px-2.5 py-1 rounded-full mb-3 ${card.badgeBg}`}
+                  >
+                    {card.meta}
+                  </span>
+
+                  <p className="text-sm text-charcoal/80 leading-relaxed mt-auto">
+                    {card.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
-          {/* View All Services Link Button */}
           <div className="text-center">
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-light text-white font-medium shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-light text-white font-semibold shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
             >
               <span>{t('home.viewAllServices') || 'View All Services'}</span>
               <ArrowRight className="w-4 h-4 text-gold" aria-hidden="true" />
@@ -322,53 +553,82 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          NEWS PREVIEW SECTION
+          6. GALLERY PREVIEW SECTION
           ========================================================================= */}
       <section
-        ref={newsRef}
-        className="bg-ivory py-20 md:py-28 border-t border-gray-100"
-        aria-labelledby="news-preview-heading"
+        id="gallery-preview"
+        ref={galleryRef}
+        className="bg-white py-20 md:py-28 border-y border-ivory-dark"
+        aria-labelledby="gallery-preview-heading"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            label={t('home.newsLabel') || 'Parish Announcements'}
-            title={t('news.title') || 'News & Announcements'}
+            label={t('home.gallerySection.label') || 'Sacred Moments'}
+            title={t('home.gallerySection.title') || 'Parish Life & Sanctuary Gallery'}
             subtitle={
-              t('news.subtitle') ||
-              'Stay informed with parish announcements, community news, and upcoming spiritual gatherings'
+              t('home.gallerySection.subtitle') ||
+              'Glimpses of our St. Mary sanctuary in Ketabero, liturgical processions, and parish community fellowship.'
             }
           />
 
-          {/* Grid of First 3 News Items */}
           <div
-            className={`grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 transition-all duration-700 ${
-              newsInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mb-12 ${
+              galleryInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
             }`}
           >
-            {previewNews.map((item) => (
-              <NewsCard
-                key={item.id}
-                id={item.id}
-                title={item.title}
-                titleAmharic={item.titleAmharic}
-                date={item.date}
-                excerpt={item.excerpt}
-                excerptAmharic={item.excerptAmharic}
-                category={item.category}
-                categoryAmharic={item.categoryAmharic}
-                image={item.image}
-                featured={false}
-              />
-            ))}
+            {previewGallery.map((item) => {
+              const caption = getLocalizedField(item, 'caption', currentLanguage);
+              const category = getLocalizedField(item, 'category', currentLanguage);
+              const alt = getLocalizedField(item, 'alt', currentLanguage);
+
+              return (
+                <Link
+                  key={item.id}
+                  to="/gallery"
+                  className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-charcoal shadow-sm hover:shadow-xl transition-all duration-300 block border border-ivory-dark"
+                >
+                  <ImageWithFallback
+                    src={item.src}
+                    alt={alt}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    fallbackLabel={category}
+                  />
+                  <div className="absolute top-3 left-3 z-10">
+                    {item.isParishPhoto ? (
+                      <span className="inline-block text-[10px] font-semibold text-white bg-green-deep/90 px-2.5 py-0.5 rounded-full border border-gold/40">
+                        {t('gallery.officialBadge') || 'Official Parish Photo'}
+                      </span>
+                    ) : (
+                      <span className="inline-block text-[10px] font-medium text-ivory/90 bg-charcoal/75 px-2 py-0.5 rounded-full border border-white/15">
+                        {t('gallery.representativeBadge') || 'Representative'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-burgundy-dark/25 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                    {category && (
+                      <span className="inline-block text-[10px] uppercase tracking-wider font-bold text-gold bg-charcoal/70 px-2.5 py-0.5 rounded-full border border-gold/30 mb-1.5">
+                        {category}
+                      </span>
+                    )}
+                    {caption && (
+                      <p className="text-white text-sm font-medium line-clamp-2 leading-snug">
+                        {caption}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
-          {/* View All News Button */}
           <div className="text-center">
             <Link
-              to="/news"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-charcoal hover:bg-charcoal-light text-white font-medium shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+              to="/gallery"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-green-deep hover:bg-green-deep-light text-white font-semibold shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
             >
-              <span>{t('home.viewAllNews') || t('news.allNews') || 'View All News'}</span>
+              <Images className="w-4 h-4 text-gold" aria-hidden="true" />
+              <span>{t('home.gallerySection.viewMoreBtn') || 'View More Gallery'}</span>
               <ArrowRight className="w-4 h-4 text-gold" aria-hidden="true" />
             </Link>
           </div>
@@ -376,205 +636,51 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          CONTACT & LOCATION SECTION
+          7. EVENTS SECTION (Upcoming Celebrations & Parish Activities)
           ========================================================================= */}
       <section
-        ref={contactRef}
-        className="bg-white py-20 md:py-28 border-t border-gray-100"
-        aria-labelledby="contact-preview-heading"
+        id="events"
+        ref={eventsRef}
+        className="bg-ivory py-20 md:py-28"
+        aria-labelledby="events-section-heading"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            label={t('home.contactLabel') || 'Visit & Connect'}
-            title={t('contact.title') || 'Contact & Location'}
+            label={t('home.eventsSection.label') || 'Liturgical Calendar & Gatherings'}
+            title={t('home.eventsSection.title') || 'Upcoming Celebrations & Activities'}
             subtitle={
-              t('contact.subtitle') ||
-              'We welcome you with open arms. Reach out for blessings, prayer requests, and parish inquiries'
+              t('home.eventsSection.subtitle') ||
+              'Join our congregation for upcoming Ethiopian Orthodox feasts, canonical fasting seasons, and community gatherings.'
             }
           />
 
-          {/* Two-Column Layout */}
           <div
-            className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-start transition-all duration-700 ${
-              contactInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
+            className={`grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 ${
+              eventsInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
             }`}
           >
-            {/* Left: ContactCard Component */}
-            <div className="lg:col-span-5 flex justify-center w-full">
-              <ContactCard />
-            </div>
-
-            {/* Right: Location & Sanctuary Information Card */}
-            <div className="lg:col-span-7 bg-ivory rounded-2xl p-6 sm:p-8 border border-gray-200/80 shadow-sm flex flex-col justify-between h-full">
-              <div>
-                {/* Header with MapPin Icon */}
-                <div className="flex items-start gap-4 mb-6 pb-6 border-b border-gray-200">
-                  <div className="w-12 h-12 rounded-full bg-gold/15 text-gold flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-gold" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <span className="text-xs uppercase tracking-wider font-semibold text-gold block">
-                      {t('home.parishSanctuary') || 'Parish Sanctuary'}
-                    </span>
-                    <h3 className="font-heading text-xl font-bold text-charcoal">
-                      {t('home.churchAddressDirections') || 'Church Address & Directions'}
-                    </h3>
-                    <p className="text-sm text-charcoal/70 mt-1">
-                      {t('home.joinSundayWorship') || 'Join our congregation for Sunday worship and weekly prayer.'}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Address Details */}
-                <div className="space-y-4 mb-6">
-                  <div>
-                    <h4 className="text-xs uppercase tracking-wider font-semibold text-charcoal/60 mb-1">
-                      {t('contact.address') || 'Church Address'}
-                    </h4>
-                    {isAddressPlaceholder ? (
-                      <div className="bg-gold/10 border border-gold/30 rounded-lg p-3 text-sm text-charcoal/80">
-                        <p className="font-medium text-burgundy">
-                          {t('home.addressPendingNotice') || 'Official address details will be announced soon.'}
-                        </p>
-                        <p className="text-xs text-charcoal/70 mt-1">
-                          {t('home.addressPendingHelp') ||
-                            'Please reach out via telephone or WhatsApp for precise directions to our sacred sanctuary.'}
-                        </p>
-                      </div>
-                    ) : (
-                      <p className="text-base font-medium text-charcoal">
-                        {address.full}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Region & Location Details */}
-                  {(address.region || address.country) && (
-                    <div className="flex flex-wrap gap-4 text-xs sm:text-sm text-charcoal/70 pt-2">
-                      {address.region && !isPlaceholder(address.region) && (
-                        <div>
-                          <span className="font-semibold text-charcoal">{t('contact.region') || 'Region'}: </span>
-                          <span>{address.region}</span>
-                        </div>
-                      )}
-                      {address.zone && !isPlaceholder(address.zone) && (
-                        <div>
-                          <span className="font-semibold text-charcoal">{t('contact.zone') || 'Zone'}: </span>
-                          <span>{address.zone}</span>
-                        </div>
-                      )}
-                      {address.country && (
-                        <div>
-                          <span className="font-semibold text-charcoal">{t('contact.country') || 'Country'}: </span>
-                          <span>{currentLanguage === 'am' ? 'ኢትዮጵያ' : address.country}</span>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Worship Etiquette Notice */}
-                  <div className="bg-white rounded-xl p-4 border border-gray-100 text-xs sm:text-sm text-charcoal/75 mt-4">
-                    <p className="font-semibold text-burgundy mb-1 flex items-center gap-1.5">
-                      <Church className="w-4 h-4 text-gold" aria-hidden="true" />
-                      <span>{t('home.visitingSanctuary') || 'Visiting the Sanctuary'}</span>
-                    </p>
-                    <p>
-                      {t('home.dressCodeNotice') ||
-                        'In keeping with holy Ethiopian Orthodox tradition, visitors are kindly encouraged to dress modestly (white Netela or shawls are customary for prayer). Shoes are removed before entering the holy sanctuary floor.'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Button: Get Directions */}
-              <div className="pt-4 border-t border-gray-200">
-                {directionsUrl ? (
-                  <a
-                    href={directionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-charcoal hover:bg-charcoal-light text-white font-medium rounded-lg transition-colors shadow-sm text-sm"
-                  >
-                    <MapPin className="w-4 h-4 text-gold" aria-hidden="true" />
-                    <span>{t('home.getDirectionsMaps') || 'Get Directions on Google Maps'}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-white/70" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-burgundy hover:bg-burgundy-light text-white font-medium rounded-lg transition-colors shadow-sm text-sm"
-                  >
-                    <MapPin className="w-4 h-4 text-gold" aria-hidden="true" />
-                    <span>{t('home.viewContactPage') || 'View Contact Page for Directions'}</span>
-                  </Link>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          CALL TO ACTION (CTA) SECTION
-          ========================================================================= */}
-      <section
-        ref={ctaRef}
-        className="relative bg-burgundy text-white py-20 md:py-24 overflow-hidden"
-        aria-labelledby="cta-heading"
-      >
-        {/* Subtle Decorative Elements */}
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-burgundy-dark/60 via-transparent to-burgundy-dark/70 pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-gold/10 blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-gold/10 blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
-
-        <div
-          className={`relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center transition-all duration-700 ${
-            ctaInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          {/* Decorative Sparkle Icon */}
-          <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center mx-auto mb-4 text-gold">
-            <Sparkles className="w-6 h-6" aria-hidden="true" />
+            {upcomingEvents.map((event) => (
+              <EventCard key={event.id} {...event} />
+            ))}
           </div>
 
-          {/* Heading */}
-          <h2
-            id="cta-heading"
-            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4"
-          >
-            {t('donation.title') || 'Support Our Church'}
-          </h2>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
+            <Link
+              to="/calendar"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-light text-white font-semibold shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+            >
+              <Calendar className="w-4 h-4 text-gold" aria-hidden="true" />
+              <span>{t('home.eventsSection.viewCalendarBtn') || 'View Full Calendar'}</span>
+            </Link>
 
-          {/* Gold Decorative Divider */}
-          <div
-            className="w-16 h-1 bg-gold rounded-full mx-auto mb-6"
-            aria-hidden="true"
-          />
-
-          {/* Subtitle */}
-          <p className="text-white/85 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10 font-body">
-            {t('donation.subtitle') ||
-              'Your generous contributions and tithes sustain our holy sanctuary, ministry, and community outreach.'}
-          </p>
-
-          {/* Donation Button */}
-          <Link
-            to="/donations"
-            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold rounded-full px-9 py-4 transition-all duration-300 shadow-xl hover:shadow-gold/30 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-burgundy text-base sm:text-lg"
-          >
-            <Heart className="w-5 h-5 fill-white/20" aria-hidden="true" />
-            <span>{t('home.makeContribution') || 'Make a Contribution'}</span>
-            <ArrowRight className="w-5 h-5" aria-hidden="true" />
-          </Link>
+            <Link
+              to="/news"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-ivory-dark text-charcoal border border-gold/50 font-semibold shadow-sm transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+            >
+              <span>{t('home.eventsSection.viewNewsBtn') || 'Parish Announcements'}</span>
+              <ArrowRight className="w-4 h-4 text-burgundy" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

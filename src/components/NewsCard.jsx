@@ -1,37 +1,32 @@
 import { Link } from 'react-router-dom';
-import { Calendar, ArrowRight, Church } from 'lucide-react';
+import { Calendar, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { formatDate } from '../utils';
+import { formatDate, getLocalizedField } from '../utils';
+import ImageWithFallback from './ImageWithFallback';
 
 /**
  * NewsCard Component
- * 
- * News & Announcement card with image, category badge, date, excerpt,
- * full-card navigation link, and multi-language support.
+ *
+ * News & Announcement card with image fallback, category badge, date, excerpt,
+ * full-card navigation link, and multi-language support (en, am, om).
  */
 export default function NewsCard({
   id,
-  title,
-  titleAmharic,
   date,
-  excerpt,
-  excerptAmharic,
-  category,
-  categoryAmharic,
   image,
   featured = false,
+  ...article
 }) {
   const { t, currentLanguage } = useLanguage();
-  const isAmharic = currentLanguage === 'am';
 
-  const displayTitle = isAmharic && titleAmharic ? titleAmharic : title;
-  const displayExcerpt = isAmharic && excerptAmharic ? excerptAmharic : excerpt;
-  const displayCategory = isAmharic && categoryAmharic ? categoryAmharic : category;
+  const displayTitle = getLocalizedField(article, 'title', currentLanguage);
+  const displayExcerpt = getLocalizedField(article, 'excerpt', currentLanguage);
+  const displayCategory = getLocalizedField(article, 'category', currentLanguage);
 
-  // Format date
+  const locale = currentLanguage === 'am' ? 'am-ET' : 'en-US';
   const displayDate = date
-    ? !isNaN(new Date(date).getTime()) && String(date).includes('-')
-      ? formatDate(date, isAmharic ? 'am-ET' : 'en-US')
+    ? String(date).includes('-')
+      ? formatDate(date, locale)
       : date
     : null;
 
@@ -50,21 +45,12 @@ export default function NewsCard({
             : 'aspect-[4/3] sm:aspect-video w-full'
         }`}
       >
-        {image ? (
-          <img
-            src={image}
-            alt={displayTitle || 'News image'}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full min-h-[200px] flex flex-col items-center justify-center bg-gradient-to-br from-ivory to-ivory-dark text-burgundy/40">
-            <Church className="w-12 h-12 mb-2 opacity-60" aria-hidden="true" />
-            <span className="text-xs uppercase tracking-wider font-semibold opacity-70">
-              {t('hero.label') || 'Ethiopian Orthodox Church'}
-            </span>
-          </div>
-        )}
+        <ImageWithFallback
+          src={image}
+          alt={displayTitle || 'News image'}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fallbackLabel={t('hero.label') || 'St. Mary Church'}
+        />
       </div>
 
       {/* Content Container */}
@@ -83,8 +69,8 @@ export default function NewsCard({
             )}
 
             {displayDate && (
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500">
-                <Calendar className="w-3.5 h-3.5 text-gold flex-shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 text-xs sm:text-sm text-gray-600">
+                <Calendar className="w-3.5 h-3.5 text-gold-dark flex-shrink-0" aria-hidden="true" />
                 <span>{displayDate}</span>
               </div>
             )}
@@ -112,7 +98,7 @@ export default function NewsCard({
         </div>
 
         {/* Read More Link Visual */}
-        <div className="pt-2 flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:text-gold-dark transition-colors">
+        <div className="pt-2 flex items-center gap-1.5 text-sm font-semibold text-gold-dark group-hover:text-burgundy transition-colors">
           <span>{t('news.readMore') || 'Read More'}</span>
           <ArrowRight
             className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -125,3 +111,4 @@ export default function NewsCard({
 }
 
 export { NewsCard };
+

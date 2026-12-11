@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 /**
  * Hook to detect when an element enters the viewport
@@ -34,22 +35,26 @@ export function useInView(options = {}) {
 }
 
 /**
- * Hook to manage document title
+ * Hook to manage document title in sync with active language
  */
 export function useDocumentTitle(title) {
+  const { currentLanguage } = useLanguage();
+
   useEffect(() => {
     const prevTitle = document.title;
-    const isAm = document.documentElement.lang === 'am';
-    const defaultSuffix = isAm
-      ? 'የቅድስት ማርያም ቤተ ክርስቲያን'
-      : 'St. Mary Ethiopian Orthodox Tewahedo Church';
+    const defaultSuffix =
+      currentLanguage === 'am'
+        ? 'የቅድስት ማርያም ቤተ ክርስቲያን'
+        : currentLanguage === 'om'
+        ? 'Mana Kiristaanaa Qulqulleettii Maariyaam'
+        : 'St. Mary Ethiopian Orthodox Tewahedo Church';
     document.title = title
       ? `${title} | ${defaultSuffix}`
       : `${defaultSuffix} | Ketabero`;
     return () => {
       document.title = prevTitle;
     };
-  }, [title]);
+  }, [title, currentLanguage]);
 }
 
 /**

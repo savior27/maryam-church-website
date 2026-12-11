@@ -12,17 +12,20 @@ const churchConfig = {
   churchNameOromo: "Mana Kiristaanaa Ortodoksii Tawaahidoo Qulqulleettii Maariyaam",
   parishName: "Ketabero St. Mary Parish",
   parishNameAmharic: "የከታቤሮ ቅድስት ማርያም ደብር",
+  parishNameOromo: "Dabrii Qulqulleettii Maariyaam Kataaberoo",
   churchTagline: "A sacred sanctuary of apostolic faith, liturgical worship, prayer, and communal love.",
   churchTaglineAmharic: "የእምነት፣ የጸሎት፣ የቅዳሴ እና የወንድማማችነት ፍቅር ቅዱስ አውድማ።",
-  
+  churchTaglineOromo: "Iddoo qulqulluu amantaa ergamootaa, kadhannaa, qiddaasee fi jaalala hawaasaa.",
+
   // Logo placeholder - will be replaced with actual church logo
   logo: null,
-  
+
   // Administrator Contact (Editable placeholders for parish administration)
   admin: {
     title: "Church Administrator",
     titleAmharic: "የቤተ ክርስቲያን አስተዳዳሪ",
-    name: "for check",
+    titleOromo: "Bulchaa Mana Kiristaanaa",
+    name: "[Administrator name to be provided by parish office]",
     phone: "0943166008",
     phonePlaceholder: true,
     whatsapp: "", // Add verified WhatsApp telephone when approved
@@ -33,16 +36,22 @@ const churchConfig = {
   address: {
     full: "Ketabero Kebele, Agaro Woreda, Jimma Zone, Ethiopia",
     fullAmharic: "ከታቤሮ ቀበሌ፣ አጋሮ ወረዳ፣ ጅማ ዞን፣ ኢትዮጵያ",
+    fullOromo: "Ganda Kataaberoo, Aanaa Aggaaroo, Godina Jimmaa, Itoophiyaa",
     kebele: "Ketabero",
     kebeleAmharic: "ከታቤሮ",
+    kebeleOromo: "Kataaberoo",
     woreda: "Agaro",
     woredaAmharic: "አጋሮ",
+    woredaOromo: "Aggaaroo",
     zone: "Jimma",
     zoneAmharic: "ጅማ",
+    zoneOromo: "Jimmaa",
     region: "Oromia",
     regionAmharic: "ኦሮሚያ",
+    regionOromo: "Oromiyaa",
     country: "Ethiopia",
     countryAmharic: "ኢትዮጵያ",
+    countryOromo: "Itoophiyaa",
   },
 
   // Map / Directions (Directions to Ketabero, Agaro, Jimma)

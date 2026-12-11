@@ -3,30 +3,31 @@ import { ArrowLeft, Calendar, User, AlertCircle, Share2, Church } from 'lucide-r
 import { useDocumentTitle, useCopyToClipboard } from '../hooks';
 import { useLanguage } from '../i18n/LanguageContext';
 import news from '../data/news';
-import { formatDate } from '../utils';
+import { formatDate, getLocalizedField } from '../utils';
+import ImageWithFallback from '../components/ImageWithFallback';
 
 /**
  * Single News & Announcement Detail Page
- * Displays full article text, high-res image, publishing metadata, and navigation
- * with complete multi-language translations.
+ * Displays full article text, high-res image with fallback, publishing metadata,
+ * and navigation with generous top padding below the fixed Header.
  */
 export default function NewsDetail() {
   const { id } = useParams();
   const { t, currentLanguage } = useLanguage();
-  const isAmharic = currentLanguage === 'am';
+  const locale = currentLanguage === 'am' ? 'am-ET' : 'en-US';
 
   const article = news.find((item) => String(item.id) === String(id));
   const { copied, copy } = useCopyToClipboard();
 
   const displayTitle = article
-    ? (isAmharic && article.titleAmharic ? article.titleAmharic : article.title)
+    ? getLocalizedField(article, 'title', currentLanguage)
     : t('news.articleNotFound') || 'Article Not Found';
 
   useDocumentTitle(displayTitle);
 
   if (!article) {
     return (
-      <div className="bg-ivory min-h-screen py-24 px-4 flex items-center justify-center">
+      <div className="bg-ivory min-h-screen pt-28 pb-16 px-4 flex items-center justify-center">
         <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-gray-100 p-8 sm:p-10 text-center">
           <div className="w-16 h-16 bg-burgundy/10 text-burgundy rounded-full flex items-center justify-center mx-auto mb-5">
             <AlertCircle className="w-8 h-8" aria-hidden="true" />
@@ -42,7 +43,7 @@ export default function NewsDetail() {
             to="/news"
             className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-burgundy hover:bg-burgundy-light text-white font-medium px-6 py-3 rounded-full transition-colors shadow-md"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>{t('news.backToNews') || 'Return to News'}</span>
           </Link>
         </div>
@@ -50,9 +51,9 @@ export default function NewsDetail() {
     );
   }
 
-  const displayExcerpt = isAmharic && article.excerptAmharic ? article.excerptAmharic : article.excerpt;
-  const displayContent = isAmharic && article.contentAmharic ? article.contentAmharic : article.content;
-  const displayCategory = isAmharic && article.categoryAmharic ? article.categoryAmharic : article.category;
+  const displayExcerpt = getLocalizedField(article, 'excerpt', currentLanguage);
+  const displayContent = getLocalizedField(article, 'content', currentLanguage);
+  const displayCategory = getLocalizedField(article, 'category', currentLanguage);
 
   const handleShare = () => {
     if (navigator.share) {
@@ -71,78 +72,75 @@ export default function NewsDetail() {
     : [displayExcerpt];
 
   return (
-    <article className="bg-ivory min-h-screen py-12 md:py-16">
+    <article className="bg-ivory min-h-screen pt-28 md:pt-32 pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Back Navigation Link */}
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/news"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-burgundy hover:text-gold transition-colors group"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-burgundy hover:text-gold-dark transition-colors group"
           >
-            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" />
+            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
             <span>{t('news.backToNews') || 'Back to News'}</span>
           </Link>
 
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-charcoal/70 hover:text-burgundy bg-white border border-gray-200 hover:border-gold px-3 py-1.5 rounded-full transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-charcoal/80 hover:text-burgundy bg-white border border-gray-200 hover:border-gold px-3 py-1.5 rounded-full transition-colors shadow-2xs"
             title={t('news.share') || 'Share'}
           >
-            <Share2 className="w-3.5 h-3.5 text-gold" />
+            <Share2 className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" />
             <span>{copied ? (t('news.copied') || 'Link Copied!') : (t('news.share') || 'Share')}</span>
           </button>
         </div>
 
         {/* Article Header Card */}
         <header className="mb-8">
-          {/* Category Badge */}
           {displayCategory && (
             <span className="inline-block bg-burgundy/10 text-burgundy border border-burgundy/20 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
               {displayCategory}
             </span>
           )}
 
-          {/* Title */}
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal leading-tight mb-5">
             {displayTitle}
           </h1>
 
-          {/* Date and Author */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-charcoal/70">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-charcoal/75">
             {article.date && (
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-gold flex-shrink-0" />
-                <time dateTime={article.date}>{formatDate(article.date, isAmharic ? 'am-ET' : 'en-US')}</time>
+                <Calendar className="w-4 h-4 text-gold-dark flex-shrink-0" aria-hidden="true" />
+                <time dateTime={article.date}>{formatDate(article.date, locale)}</time>
               </div>
             )}
             <div className="flex items-center gap-1.5">
-              <User className="w-4 h-4 text-gold flex-shrink-0" />
-              <span>{isAmharic ? 'የደብሩ አስተዳደር' : 'Parish Administration'}</span>
+              <User className="w-4 h-4 text-gold-dark flex-shrink-0" aria-hidden="true" />
+              <span>{t('news.parishAuthor') || 'Parish Administration'}</span>
             </div>
             <div className="flex items-center gap-1.5 text-burgundy font-medium">
-              <Church className="w-4 h-4 text-gold flex-shrink-0" />
+              <Church className="w-4 h-4 text-gold-dark flex-shrink-0" aria-hidden="true" />
               <span>{t('hero.label') || 'Ethiopian Orthodox Tewahedo Church'}</span>
             </div>
           </div>
 
-          {/* Gold Decorative Divider */}
           <div className="gold-divider w-full mt-6" aria-hidden="true" />
         </header>
 
         {/* Featured Image */}
         {article.image && (
-          <div className="mb-10 rounded-xl overflow-hidden shadow-lg border border-gray-100 bg-white">
-            <img
+          <div className="mb-10 rounded-xl overflow-hidden shadow-lg border border-gray-100 bg-white max-h-[520px]">
+            <ImageWithFallback
               src={article.image}
               alt={displayTitle}
-              className="w-full h-auto object-contain"
+              className="w-full h-full max-h-[520px] object-cover"
               loading="eager"
+              fallbackLabel={t('hero.label') || 'St. Mary Church'}
             />
           </div>
         )}
 
-        {/* Article Excerpt Callout (if available) */}
+        {/* Article Excerpt Callout */}
         {displayExcerpt && (
           <div className="mb-8 p-6 rounded-xl bg-gold/10 border-l-4 border-gold text-charcoal/90 font-medium text-lg leading-relaxed italic">
             "{displayExcerpt}"
@@ -150,7 +148,7 @@ export default function NewsDetail() {
         )}
 
         {/* Article Content */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10 mb-12">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-10 mb-12">
           <div className="prose prose-lg max-w-none text-charcoal/85 text-base sm:text-lg leading-relaxed space-y-6">
             {paragraphs.map((para, index) => (
               <p key={index} className="leading-relaxed">
@@ -159,29 +157,26 @@ export default function NewsDetail() {
             ))}
           </div>
 
-          {/* Blessing Footer */}
           <div className="mt-10 pt-6 border-t border-gray-100 text-center">
-            <p className="font-heading text-gold text-base sm:text-lg italic">
-              {isAmharic
-                ? '«ሰላምና በረከት ለመላው የደብራችን ማኅበረሰብ ይሁን።»'
-                : '"Peace and blessings be with our entire parish community."'}
+            <p className="font-heading text-gold-dark text-base sm:text-lg italic">
+              {t('news.blessingQuote') || '"Peace and blessings be with our entire parish community."'}
             </p>
           </div>
         </div>
 
         {/* Bottom Back Navigation */}
-        <div className="pt-6 border-t border-gold/30 flex items-center justify-between">
+        <div className="pt-6 border-t border-gold/30 flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/news"
-            className="inline-flex items-center gap-2 text-base font-semibold text-burgundy hover:text-gold transition-colors group"
+            className="inline-flex items-center gap-2 text-base font-semibold text-burgundy hover:text-gold-dark transition-colors group"
           >
-            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" />
+            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
             <span>{t('news.backToNews') || 'Back to News'}</span>
           </Link>
 
           <Link
             to="/"
-            className="text-xs sm:text-sm text-charcoal/60 hover:text-burgundy transition-colors"
+            className="text-xs sm:text-sm text-charcoal/70 hover:text-burgundy transition-colors"
           >
             {t('common.returnHome') || 'Return to Home'}
           </Link>
@@ -190,3 +185,4 @@ export default function NewsDetail() {
     </article>
   );
 }
+

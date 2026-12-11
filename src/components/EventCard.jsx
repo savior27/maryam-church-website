@@ -1,16 +1,22 @@
 import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedField, parseDateSafe } from '../utils';
 
 const AMHARIC_MONTHS = [
   'ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ',
-  'ሐምሌ', 'ነሐሴ', 'መስከረም', 'ጥቅምት', 'ሕዳር', 'ታኅሣሥ'
+  'ሐምሌ', 'ነሐሴ', 'መስከረም', 'ጥቅምት', 'ሕዳር', 'ታኅሣሥ',
+];
+
+const OROMO_MONTHS = [
+  'Amajjii', 'Guraandhala', 'Bitooteessa', 'Elba', 'Caamsaa', 'Waxabajjii',
+  'Adooleessa', 'Hagayya', 'Fuulbana', 'Onkololeessa', 'Sadaasa', 'Muddee',
 ];
 
 /**
- * Extracts month abbreviation and day string from various date formats
+ * Extracts month abbreviation and day string safely in local time
  */
-function parseEventDate(rawDate, isAmharic) {
+function parseEventDate(rawDate, lang) {
   if (!rawDate) {
-    return { month: isAmharic ? 'ቀን' : 'DATE', day: '--' };
+    return { month: lang === 'am' ? 'ቀን' : lang === 'om' ? 'GUYYAA' : 'DATE', day: '--' };
   }
 
   if (typeof rawDate === 'object' && rawDate.month && rawDate.day) {
@@ -18,12 +24,18 @@ function parseEventDate(rawDate, isAmharic) {
   }
 
   const dateString = String(rawDate).trim();
-  const parsed = new Date(dateString);
+  const parsed = parseDateSafe(dateString);
 
-  if (!isNaN(parsed.getTime())) {
+  if (parsed) {
     const monthIndex = parsed.getMonth();
+    const month =
+      lang === 'am'
+        ? AMHARIC_MONTHS[monthIndex]
+        : lang === 'om'
+        ? OROMO_MONTHS[monthIndex].slice(0, 4).toUpperCase()
+        : parsed.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
     return {
-      month: isAmharic ? AMHARIC_MONTHS[monthIndex] : parsed.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+      month,
       day: String(parsed.getDate()),
     };
   }
@@ -37,27 +49,19 @@ function parseEventDate(rawDate, isAmharic) {
   }
 
   return {
-    month: isAmharic ? 'ቀን' : dateString.slice(0, 3).toUpperCase(),
+    month: lang === 'am' ? 'ቀን' : dateString.slice(0, 3).toUpperCase(),
     day: '--',
   };
 }
 
 /**
  * EventCard Component
- * 
+ *
  * Displays an event or liturgical calendar entry with a styled date block
- * and color-coded indicator based on event type, with full translation support.
+ * and color-coded indicator based on event type, supporting en, am, and om.
  */
-export default function EventCard({
-  title,
-  titleAmharic,
-  date,
-  type = 'event',
-  description,
-  descriptionAmharic,
-}) {
+export default function EventCard({ date, type = 'event', ...event }) {
   const { t, currentLanguage } = useLanguage();
-  const isAmharic = currentLanguage === 'am';
 
   const EVENT_TYPE_STYLES = {
     feast: {
@@ -73,7 +77,7 @@ export default function EventCard({
       label: t('calendar.fastingPeriod') || 'Fasting Period',
     },
     saint: {
-      boxBg: 'bg-gold text-white',
+      boxBg: 'bg-gold-dark text-white',
       borderColor: 'border-l-gold',
       badge: 'bg-gold/15 text-gold-dark border border-gold/30',
       label: t('calendar.saintsDay') || "Saint's Day",
@@ -88,10 +92,10 @@ export default function EventCard({
 
   const normalizedType = typeof type === 'string' ? type.toLowerCase() : 'event';
   const typeConfig = EVENT_TYPE_STYLES[normalizedType] || EVENT_TYPE_STYLES.event;
-  const { month, day } = parseEventDate(date, isAmharic);
+  const { month, day } = parseEventDate(date, currentLanguage);
 
-  const displayTitle = isAmharic && titleAmharic ? titleAmharic : title;
-  const displayDescription = isAmharic && descriptionAmharic ? descriptionAmharic : description;
+  const displayTitle = getLocalizedField(event, 'title', currentLanguage);
+  const displayDescription = getLocalizedField(event, 'description', currentLanguage);
 
   return (
     <div
@@ -101,7 +105,7 @@ export default function EventCard({
       <div
         className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg flex flex-col items-center justify-center flex-shrink-0 shadow-xs ${typeConfig.boxBg}`}
       >
-        <span className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase opacity-90 leading-none mb-1">
+        <span className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase opacity-95 leading-none mb-1">
           {month}
         </span>
         <span className="font-heading text-2xl sm:text-3xl font-bold leading-none">
@@ -122,7 +126,7 @@ export default function EventCard({
         </h3>
 
         {displayDescription && (
-          <p className="text-sm text-charcoal/70 line-clamp-2 mt-1.5 leading-relaxed">
+          <p className="text-sm text-charcoal/75 line-clamp-2 mt-1.5 leading-relaxed">
             {displayDescription}
           </p>
         )}
@@ -132,3 +136,4 @@ export default function EventCard({
 }
 
 export { EventCard };
+

@@ -1,17 +1,19 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Info, PhoneCall, Calendar } from 'lucide-react';
+import { PhoneCall, Calendar } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useInView, useDocumentTitle } from '../hooks';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
+import PageHero from '../components/PageHero';
+import NoticeBanner from '../components/NoticeBanner';
 import services from '../data/services';
 
 /**
  * Services Page
- * 
+ *
  * Displays the complete liturgical service and prayer schedule of the
  * Ethiopian Orthodox Tewahedo Church parish, along with administrative
- * notices and direct contact options with full multi-language translations.
+ * notices and direct contact options with full multi-language translations (en, am, om).
  */
 export default function Services() {
   const { t } = useLanguage();
@@ -20,57 +22,20 @@ export default function Services() {
 
   return (
     <div className="bg-ivory min-h-screen">
-      {/* Hero Banner */}
-      <section className="relative h-64 md:h-80 flex items-center justify-center overflow-hidden bg-charcoal">
-        {/* Background Image with Dark & Burgundy Overlay */}
-        <div
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1920')",
-          }}
-          role="img"
-          aria-label="Ethiopian Orthodox Church sanctuary altar and sacred books"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/75 to-burgundy-dark/70" />
-
-        {/* Hero Content */}
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          {/* Breadcrumb Navigation */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center justify-center gap-2 text-xs md:text-sm text-ivory/80 mb-3"
-          >
-            <Link
-              to="/"
-              className="hover:text-gold transition-colors focus:outline-none focus:ring-1 focus:ring-gold rounded px-1"
-            >
-              {t('nav.home') || 'Home'}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
-            <span className="text-gold font-medium" aria-current="page">
-              {t('nav.services') || 'Services'}
-            </span>
-          </nav>
-
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide drop-shadow-md">
-            {t('services.title') || 'Church Services'}
-          </h1>
-
-          <div
-            className="w-16 h-1 bg-gold rounded-full mx-auto mt-4"
-            aria-hidden="true"
-          />
-        </div>
-      </section>
+      <PageHero
+        title={t('services.title') || 'Church Services'}
+        subtitle={t('services.subtitle')}
+        breadcrumbLabel={t('nav.services') || 'Services'}
+        backgroundImage="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1920"
+        imageAlt="Ethiopian Orthodox Church sanctuary altar and sacred books"
+      />
 
       {/* Main Content Area */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Section Heading */}
         <SectionHeading
           label={t('services.label') || 'Divine Worship & Prayer'}
           title={t('services.title') || 'Our Services & Schedule'}
-          subtitle={t('services.sampleScheduleNotice') || 'Sample schedules - actual times to be confirmed by the church'}
+          subtitle={t('services.sampleScheduleNotice') || 'Parish liturgical schedules — service times are customary and subject to parish confirmation'}
         />
 
         {/* Services Grid with useInView Animation */}
@@ -81,41 +46,19 @@ export default function Services() {
           }`}
         >
           {services.map((service) => (
-            <ServiceCard
-              key={service.id}
-              name={service.name}
-              nameAmharic={service.nameAmharic}
-              day={service.day}
-              dayAmharic={service.dayAmharic}
-              time={service.time}
-              timeAmharic={service.timeAmharic}
-              description={service.description}
-              descriptionAmharic={service.descriptionAmharic}
-              icon={service.icon}
-            />
+            <ServiceCard key={service.id} {...service} />
           ))}
         </div>
 
         {/* Additional Info Box */}
-        <section
-          aria-labelledby="services-notice-title"
-          className="mt-12 md:mt-16 bg-gold/10 border border-gold/30 rounded-xl p-6 sm:p-8 flex items-start gap-4 transition-all duration-300 hover:border-gold/50"
-        >
-          <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0 text-gold-dark mt-0.5">
-            <Info className="w-5 h-5 text-gold-dark" aria-hidden="true" />
-          </div>
-          <div>
-            <h2
-              id="services-notice-title"
-              className="font-heading text-lg font-bold text-charcoal mb-1"
-            >
-              {t('services.noticeTitle') || 'Notice on Liturgical Times'}
-            </h2>
-            <p className="text-charcoal/80 text-sm md:text-base leading-relaxed">
-              {t('services.noticeText') ||
-                'Service times and schedules shown are samples. Please contact the church administration to confirm current service times.'}
-            </p>
-          </div>
+        <section aria-labelledby="services-notice-title" className="mt-12 md:mt-16">
+          <NoticeBanner
+            title={t('services.noticeTitle') || 'Notice on Liturgical Times'}
+            message={
+              t('services.noticeText') ||
+              'Service times and schedules shown are customary parish hours. Please contact the church administration to confirm current service times.'
+            }
+          />
         </section>
 
         {/* Contact CTA Section */}
@@ -123,7 +66,6 @@ export default function Services() {
           aria-labelledby="services-cta-heading"
           className="mt-12 bg-white rounded-2xl border border-gray-100 shadow-sm p-8 sm:p-10 text-center relative overflow-hidden"
         >
-          {/* Subtle decorative background accent */}
           <div
             className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-burgundy via-gold to-burgundy"
             aria-hidden="true"
@@ -141,10 +83,10 @@ export default function Services() {
               'Whether you need spiritual counsel, baptism, wedding blessings, or prayer requests, our clergy and church council are here to serve and guide you in holy faith.'}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-burgundy hover:bg-burgundy-light text-white font-medium text-sm sm:text-base shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-light text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
             >
               <PhoneCall className="w-4 h-4 text-gold" aria-hidden="true" />
               <span>{t('services.contactOffice') || 'Contact Church Office'}</span>
@@ -152,9 +94,9 @@ export default function Services() {
 
             <Link
               to="/calendar"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-ivory hover:bg-ivory-dark text-charcoal border border-gray-200 font-medium text-sm sm:text-base transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-green-deep hover:bg-green-deep-light text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2"
             >
-              <Calendar className="w-4 h-4 text-burgundy" aria-hidden="true" />
+              <Calendar className="w-4 h-4 text-gold" aria-hidden="true" />
               <span>{t('services.viewCalendar') || 'View Liturgical Calendar'}</span>
             </Link>
           </div>
@@ -163,3 +105,4 @@ export default function Services() {
     </div>
   );
 }
+

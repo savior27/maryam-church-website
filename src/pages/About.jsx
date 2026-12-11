@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom';
 import {
-  ChevronRight,
   Target,
   Eye,
   Heart,
   BookOpen,
   Users,
   Star,
-  Info,
   Calendar,
   ArrowRight,
 } from 'lucide-react';
@@ -15,6 +13,9 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { useInView, useDocumentTitle } from '../hooks';
 import churchConfig from '../data/churchConfig';
 import SectionHeading from '../components/SectionHeading';
+import PageHero from '../components/PageHero';
+import NoticeBanner from '../components/NoticeBanner';
+import ImageWithFallback from '../components/ImageWithFallback';
 import { isPlaceholder } from '../utils';
 
 /**
@@ -39,56 +40,13 @@ export default function About() {
 
   return (
     <div className="bg-ivory min-h-screen">
-      {/* =========================================================================
-          HERO BANNER
-          ========================================================================= */}
-      <section
-        className="relative h-64 md:h-80 flex items-center justify-center overflow-hidden bg-charcoal"
-        aria-label="About Hero Banner"
-      >
-        {/* Background Image with Dark & Burgundy Overlay */}
-        <div
-          className="absolute inset-0 bg-cover bg-center sm:bg-center bg-[center_top] transition-transform duration-700 ease-out"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1548407260-da850faa41e8?w=1920&q=80')",
-          }}
-          role="img"
-          aria-label="Ethiopian Orthodox Church sanctuary altar"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/80 to-burgundy-dark/75" />
-
-        {/* Hero Content */}
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          {/* Breadcrumb Navigation */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center justify-center gap-2 text-xs md:text-sm text-ivory/80 mb-3"
-          >
-            <Link
-              to="/"
-              className="hover:text-gold transition-colors focus:outline-none focus:ring-1 focus:ring-gold rounded px-1"
-            >
-              {t('nav.home') || 'Home'}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
-            <span className="text-gold font-medium" aria-current="page">
-              {t('nav.about') || 'About Us'}
-            </span>
-          </nav>
-
-          {/* Page Title */}
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide drop-shadow-md">
-            {t('about.title') || 'About Our Church'}
-          </h1>
-
-          {/* Gold Decorative Line */}
-          <div
-            className="w-16 h-1 bg-gold rounded-full mx-auto mt-4"
-            aria-hidden="true"
-          />
-        </div>
-      </section>
+      <PageHero
+        title={t('about.title') || 'About Our Church'}
+        subtitle={t('about.subtitle')}
+        breadcrumbLabel={t('nav.about') || 'About Us'}
+        backgroundImage="https://images.unsplash.com/photo-1548407260-da850faa41e8?w=1920&q=80"
+        imageAlt="Ethiopian Orthodox Church sanctuary altar"
+      />
 
       {/* =========================================================================
           MAIN CONTENT SECTION: OUR STORY & HERITAGE
@@ -101,7 +59,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Church Image Placeholder with Accent */}
           <div
-            className={`lg:col-span-5 transition-all duration-700 ${
+            className={`lg:col-span-5 ${
               storyInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
             }`}
           >
@@ -112,15 +70,17 @@ export default function About() {
                 aria-hidden="true"
               />
 
-              <img
-                src="https://images.unsplash.com/photo-1473177104440-ffee2f376098?w=800"
-                alt="Ethiopian Orthodox Church ancient cross and holy sanctuary"
-                className="w-full h-auto object-contain rounded-2xl shadow-xl border-4 border-white"
-                loading="lazy"
-              />
+              <div className="rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[4/5] bg-charcoal">
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1473177104440-ffee2f376098?w=800"
+                  alt="Ethiopian Orthodox Church ancient cross and holy sanctuary"
+                  className="w-full h-full object-cover"
+                  fallbackLabel={t('about.foundedBadge') || 'Ketabero Parish'}
+                />
+              </div>
 
               {/* Founded Badge */}
-              <div className="absolute -bottom-4 -right-4 sm:right-6 bg-burgundy text-white px-5 py-3 rounded-xl shadow-lg border border-gold/40 flex items-center gap-3">
+              <div className="mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-6 bg-burgundy text-white px-5 py-3 rounded-xl shadow-lg border border-gold/40 flex items-center gap-3">
                 <Calendar className="w-5 h-5 text-gold" aria-hidden="true" />
                 <div>
                   <span className="text-[10px] uppercase tracking-wider text-gold font-semibold block">
@@ -138,8 +98,8 @@ export default function About() {
 
           {/* Right Column: Text & Story */}
           <div
-            className={`lg:col-span-7 transition-all duration-700 animation-delay-200 ${
-              storyInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
+            className={`lg:col-span-7 ${
+              storyInView ? 'animate-fade-in-up animation-delay-200 opacity-100' : 'opacity-0 translate-y-8'
             }`}
           >
             <SectionHeading
@@ -167,18 +127,14 @@ export default function About() {
             </div>
 
             {/* Historical Verification Notice Box */}
-            <div className="mt-8 bg-gold/10 border border-gold/30 rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-xs sm:text-sm text-charcoal/80">
-              <Info className="w-5 h-5 text-gold-dark flex-shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <span className="font-semibold text-charcoal block mb-0.5">
-                  {t('about.noticeTitle') || 'Notice on Archival Chronicles'}
-                </span>
-                <p>
-                  {t('about.noticeText') ||
-                    'Detailed parish historical records, clergy biographies, and founding milestones displayed here are representative placeholders. Official verified archival chronicles and founding records will be updated and published by the church administration.'}
-                </p>
-              </div>
-            </div>
+            <NoticeBanner
+              className="mt-8"
+              title={t('about.noticeTitle') || 'Notice on Archival Chronicles'}
+              message={
+                t('about.noticeText') ||
+                'Detailed parish historical records, clergy biographies, and founding milestones displayed here are editable placeholders. Official verified archival chronicles and founding records will be updated and published by the church administration.'
+              }
+            />
           </div>
         </div>
       </section>
@@ -203,16 +159,16 @@ export default function About() {
 
           {/* Two Cards Side by Side */}
           <div
-            className={`grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-700 ${
+            className={`grid grid-cols-1 md:grid-cols-2 gap-8 ${
               missionInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
             }`}
           >
             {/* Mission Card */}
-            <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 p-8 border border-gray-100 border-t-4 border-t-gold flex flex-col justify-between">
+            <div className="bg-ivory/50 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-8 border border-ivory-dark border-t-4 border-t-burgundy flex flex-col justify-between">
               <div>
                 {/* Target Icon */}
-                <div className="w-14 h-14 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-6">
-                  <Target className="w-7 h-7 text-gold" aria-hidden="true" />
+                <div className="w-14 h-14 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center mb-6">
+                  <Target className="w-7 h-7 text-burgundy" aria-hidden="true" />
                 </div>
 
                 <h3 className="font-heading text-2xl font-bold text-charcoal mb-4">
@@ -226,17 +182,17 @@ export default function About() {
               </div>
 
               {/* Sample Tag */}
-              <div className="pt-4 border-t border-gray-100 text-xs text-charcoal/50 italic">
+              <div className="pt-4 border-t border-ivory-dark text-xs text-charcoal/70 italic">
                 {t('about.missionSample') || '* Sample mission statement — subject to parish clergy review'}
               </div>
             </div>
 
             {/* Vision Card */}
-            <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 p-8 border border-gray-100 border-t-4 border-t-gold flex flex-col justify-between">
+            <div className="bg-ivory/50 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-8 border border-ivory-dark border-t-4 border-t-green-deep flex flex-col justify-between">
               <div>
                 {/* Eye Icon */}
-                <div className="w-14 h-14 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center mb-6">
-                  <Eye className="w-7 h-7 text-burgundy" aria-hidden="true" />
+                <div className="w-14 h-14 rounded-xl bg-green-deep/10 text-green-deep flex items-center justify-center mb-6">
+                  <Eye className="w-7 h-7 text-green-deep" aria-hidden="true" />
                 </div>
 
                 <h3 className="font-heading text-2xl font-bold text-charcoal mb-4">
@@ -250,7 +206,7 @@ export default function About() {
               </div>
 
               {/* Sample Tag */}
-              <div className="pt-4 border-t border-gray-100 text-xs text-charcoal/50 italic">
+              <div className="pt-4 border-t border-ivory-dark text-xs text-charcoal/70 italic">
                 {t('about.visionSample') || '* Sample vision statement — subject to parish clergy review'}
               </div>
             </div>
@@ -278,14 +234,14 @@ export default function About() {
 
           {/* Grid of 4 Value Cards */}
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-700 ${
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ${
               valuesInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
             }`}
           >
             {/* Value 1: Faith & Prayer */}
-            <div className="bg-white rounded-xl p-6 sm:p-7 text-center border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-5 flex-shrink-0">
-                <Heart className="w-7 h-7 text-gold" aria-hidden="true" />
+            <div className="bg-white rounded-2xl p-6 sm:p-7 text-center border border-gray-100 border-t-4 border-t-burgundy shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center mb-5 flex-shrink-0">
+                <Heart className="w-7 h-7" aria-hidden="true" />
               </div>
               <h3 className="font-heading text-lg font-bold text-charcoal mb-2">
                 {t('about.values.faith') || 'Faith & Prayer'}
@@ -297,9 +253,9 @@ export default function About() {
             </div>
 
             {/* Value 2: Scripture & Learning */}
-            <div className="bg-white rounded-xl p-6 sm:p-7 text-center border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-5 flex-shrink-0">
-                <BookOpen className="w-7 h-7 text-gold" aria-hidden="true" />
+            <div className="bg-white rounded-2xl p-6 sm:p-7 text-center border border-gray-100 border-t-4 border-t-gold shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-5 flex-shrink-0">
+                <BookOpen className="w-7 h-7" aria-hidden="true" />
               </div>
               <h3 className="font-heading text-lg font-bold text-charcoal mb-2">
                 {t('about.values.scripture') || 'Scripture & Learning'}
@@ -311,9 +267,9 @@ export default function About() {
             </div>
 
             {/* Value 3: Community & Fellowship */}
-            <div className="bg-white rounded-xl p-6 sm:p-7 text-center border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-5 flex-shrink-0">
-                <Users className="w-7 h-7 text-gold" aria-hidden="true" />
+            <div className="bg-white rounded-2xl p-6 sm:p-7 text-center border border-gray-100 border-t-4 border-t-green-deep shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-green-deep/10 text-green-deep flex items-center justify-center mb-5 flex-shrink-0">
+                <Users className="w-7 h-7" aria-hidden="true" />
               </div>
               <h3 className="font-heading text-lg font-bold text-charcoal mb-2">
                 {t('about.values.community') || 'Community & Fellowship'}
@@ -325,9 +281,9 @@ export default function About() {
             </div>
 
             {/* Value 4: Service & Charity */}
-            <div className="bg-white rounded-xl p-6 sm:p-7 text-center border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-5 flex-shrink-0">
-                <Star className="w-7 h-7 text-gold" aria-hidden="true" />
+            <div className="bg-white rounded-2xl p-6 sm:p-7 text-center border border-gray-100 border-t-4 border-t-burgundy-light shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mb-5 flex-shrink-0">
+                <Star className="w-7 h-7" aria-hidden="true" />
               </div>
               <h3 className="font-heading text-lg font-bold text-charcoal mb-2">
                 {t('about.values.service') || 'Service & Charity'}
@@ -350,7 +306,7 @@ export default function About() {
         aria-labelledby="community-heading"
       >
         <div
-          className={`relative rounded-3xl overflow-hidden shadow-2xl min-h-[360px] flex items-center justify-center p-8 sm:p-14 text-center bg-charcoal transition-all duration-700 ${
+          className={`relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl min-h-[320px] sm:min-h-[360px] flex items-center justify-center p-6 sm:p-10 md:p-14 text-center bg-charcoal transition-all duration-700 ${
             communityInView ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -388,7 +344,7 @@ export default function About() {
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-white font-semibold transition-all duration-300 shadow-lg hover:shadow-gold/30 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-burgundy"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-charcoal hover:text-white font-bold transition-all duration-300 shadow-lg hover:shadow-gold/30 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-burgundy"
             >
               <span>{t('about.communityBtn') || 'Connect With Us Today'}</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
