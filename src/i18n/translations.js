@@ -256,6 +256,9 @@ export const translations = {
       featuredTitle: "St. Mary Church Sanctuary in Ketabero",
       featuredSubtitle: "Photographed in Ketabero Kebele, Agaro Woreda, Jimma Zone — click to view full screen.",
       viewFullScreen: "View Full Size",
+      videoLabel: "Video",
+      playVideo: "Open video",
+      mediaViewer: "Gallery media viewer",
       keyboardHint: "Use ← → arrow keys or swipe to browse • Esc to close"
     },
     donation: {
@@ -646,6 +649,9 @@ export const translations = {
       featuredTitle: "የከታቤሮ ቅድስት ማርያም ቤተ መቅደስ",
       featuredSubtitle: "በከታቤሮ ቀበሌ፣ አጋሮ ወረዳ፣ ጅማ ዞን የተነሳ ፎቶግራፍ — በሙሉ መጠን ለማየት ይጫኑ።",
       viewFullScreen: "በሙሉ መጠን ይመልከቱ",
+      videoLabel: "ቪዲዮ",
+      playVideo: "ቪዲዮን ክፈት",
+      mediaViewer: "የማህደረ ምስል መመልከቻ",
       keyboardHint: "ለማሸጋገር ← → ቁልፎችን ይጠቀሙ ወይም ያንሸራትቱ • ለመዝጋት Esc"
     },
     donation: {
@@ -1036,6 +1042,9 @@ export const translations = {
       featuredTitle: "Mana Qulqullummaa Qulqulleettii Maariyaam Kataaberoo",
       featuredSubtitle: "Ganda Kataaberoo, Aanaa Aggaaroo, Godina Jimmaatti kan kaafame — guutummaatti ilaaluuf cuqaasaa.",
       viewFullScreen: "Bal’inaan Ilaalaa",
+      videoLabel: "Viidiyoo",
+      playVideo: "Viidiyoo bani",
+      mediaViewer: "Agarsiisaa miidiyaa suuraalee",
       keyboardHint: "Fuulduraa fi duubatti deemuuf ← → ykn harkisaa • Cufuuf Esc"
     },
     donation: {

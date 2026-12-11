@@ -7,6 +7,8 @@ import {
   Camera,
   CheckCircle2,
   MapPin,
+  Play,
+  Video,
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -17,10 +19,10 @@ import ImageWithFallback from '../components/ImageWithFallback';
 import { getLocalizedField } from '../utils';
 
 /**
- * Photo Gallery Page
+ * Photo and video gallery page
  * Features:
  * - Authentic St. Mary Ketabero parish sanctuary spotlight first
- * - Modern responsive image grid with consistent 4:3 proportions & loading shimmer
+ * - Modern responsive media grid with consistent proportions & loading shimmer
  * - Category filter pills with item counts
  * - Smooth hover effects + touch-friendly mobile captions
  * - Full-screen lightbox with Prev/Next, Close, keyboard arrows/Escape/Home/End,
@@ -282,10 +284,13 @@ export default function Gallery() {
         {filteredImages.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-6">
             {filteredImages.map((image, idx) => {
+              const currentTitle = getLocalizedField(image, 'title', currentLanguage);
               const currentCaption = getLocalizedField(image, 'caption', currentLanguage);
               const currentAlt =
-                getLocalizedField(image, 'alt', currentLanguage) || 'Parish photograph';
+                getLocalizedField(image, 'alt', currentLanguage) ||
+                (image.type === 'video' ? t('gallery.videoLabel') : 'Parish photograph');
               const currentCategoryName = getLocalizedField(image, 'category', currentLanguage);
+              const isVideo = image.type === 'video';
 
               return (
                 <button
@@ -293,18 +298,39 @@ export default function Gallery() {
                   type="button"
                   onClick={() => openLightbox(idx)}
                   className="group relative cursor-pointer overflow-hidden rounded-xl sm:rounded-2xl bg-charcoal aspect-square sm:aspect-[4/3] shadow-sm hover:shadow-xl border border-ivory-dark transition-all duration-300 hover:-translate-y-1 text-left focus:outline-none focus:ring-2 focus:ring-gold"
-                  aria-label={currentCaption || currentAlt}
+                  aria-label={
+                    isVideo
+                      ? `${t('gallery.playVideo')}: ${currentTitle || currentAlt}`
+                      : currentCaption || currentAlt
+                  }
                 >
-                  <ImageWithFallback
-                    src={image.src}
-                    alt={currentAlt}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    fallbackLabel={currentCategoryName}
-                  />
+                  {isVideo ? (
+                    <video
+                      src={image.src}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      preload="metadata"
+                      playsInline
+                      muted
+                      aria-hidden="true"
+                      tabIndex={-1}
+                    />
+                  ) : (
+                    <ImageWithFallback
+                      src={image.src}
+                      alt={currentAlt}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      fallbackLabel={currentCategoryName}
+                    />
+                  )}
 
                   {/* Top Authenticity Pill */}
                   <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 max-w-[calc(100%-1rem)]">
-                    {image.isParishPhoto ? (
+                    {isVideo ? (
+                      <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-burgundy/90 text-white text-[9px] sm:text-[10px] font-semibold border border-gold/50 shadow-xs">
+                        <Video className="w-3 h-3 text-gold flex-shrink-0" aria-hidden="true" />
+                        <span>{t('gallery.videoLabel')}</span>
+                      </span>
+                    ) : image.isParishPhoto ? (
                       <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-green-deep/90 text-white text-[9px] sm:text-[10px] font-semibold border border-gold/40 shadow-xs truncate max-w-full">
                         <CheckCircle2 className="w-3 h-3 text-gold flex-shrink-0" aria-hidden="true" />
                         <span className="truncate">{t('gallery.officialBadge') || 'Official Parish Photo'}</span>
@@ -315,6 +341,15 @@ export default function Gallery() {
                       </span>
                     )}
                   </div>
+
+                  {isVideo && (
+                    <span
+                      className="absolute left-1/2 top-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-charcoal/70 text-white shadow-lg transition-transform group-hover:scale-110"
+                      aria-hidden="true"
+                    >
+                      <Play className="ml-1 h-6 w-6 fill-current" />
+                    </span>
+                  )}
 
                   {/* Top-right Expand Button Indicator (sm+) */}
                   <div
@@ -330,6 +365,11 @@ export default function Gallery() {
                       <span className="inline-block text-[9px] sm:text-[10px] uppercase tracking-wider text-gold font-semibold mb-0.5 truncate max-w-full">
                         {currentCategoryName}
                       </span>
+                    )}
+                    {isVideo && currentTitle && (
+                      <p className="text-white text-[11px] sm:text-xs font-semibold line-clamp-1 leading-snug">
+                        {currentTitle}
+                      </p>
                     )}
                     {currentCaption && (
                       <p className="text-white text-[11px] sm:text-xs font-medium line-clamp-1 sm:line-clamp-2 leading-snug">
@@ -360,7 +400,7 @@ export default function Gallery() {
           onTouchEnd={handleTouchEnd}
           role="dialog"
           aria-modal="true"
-          aria-label={t('gallery.title') || 'Image Lightbox'}
+          aria-label={t('gallery.mediaViewer')}
         >
           {/* Top Bar: Counter, Authenticity Tag, Close Button */}
           <div
@@ -371,7 +411,12 @@ export default function Gallery() {
               <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/10 text-white text-xs sm:text-sm font-semibold border border-white/15">
                 {currentIndex + 1} / {filteredImages.length}
               </span>
-              {currentImage.isParishPhoto ? (
+              {currentImage.type === 'video' ? (
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-burgundy text-white text-[11px] sm:text-xs font-semibold border border-gold/40">
+                  <Video className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <span>{t('gallery.videoLabel')}</span>
+                </span>
+              ) : currentImage.isParishPhoto ? (
                 <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-green-deep text-white text-[11px] sm:text-xs font-semibold border border-gold/40 truncate max-w-[200px] sm:max-w-none">
                   <CheckCircle2 className="w-3.5 h-3.5 text-gold flex-shrink-0" aria-hidden="true" />
                   <span className="truncate">{t('gallery.officialBadge') || 'Official Parish Photo • Ketabero'}</span>
@@ -412,17 +457,36 @@ export default function Gallery() {
               className="w-full max-w-5xl max-h-full flex flex-col items-center justify-center px-1 sm:px-16"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative max-h-[55dvh] sm:max-h-[65dvh] flex items-center justify-center overflow-hidden rounded-xl shadow-2xl bg-black/50 border border-white/10">
-                <ImageWithFallback
+              {currentImage.type === 'video' ? (
+                <video
                   key={currentImage.id}
-                  src={currentImage.fullSrc || currentImage.src}
-                  alt={getLocalizedField(currentImage, 'alt', currentLanguage) || 'Enlarged photo'}
-                  className="max-h-[55dvh] sm:max-h-[65dvh] w-auto max-w-full object-contain animate-fade-in"
-                  loading="eager"
+                  src={currentImage.src}
+                  className="max-h-[55dvh] sm:max-h-[65dvh] w-full max-w-full rounded-xl border border-white/10 bg-black object-contain shadow-2xl"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${getLocalizedField(currentImage, 'title', currentLanguage)}. ${getLocalizedField(currentImage, 'caption', currentLanguage)}`}
+                  onTouchStart={(e) => e.stopPropagation()}
+                  onTouchEnd={(e) => e.stopPropagation()}
                 />
-              </div>
+              ) : (
+                <div className="relative max-h-[55dvh] sm:max-h-[65dvh] flex items-center justify-center overflow-hidden rounded-xl shadow-2xl bg-black/50 border border-white/10">
+                  <ImageWithFallback
+                    key={currentImage.id}
+                    src={currentImage.fullSrc || currentImage.src}
+                    alt={getLocalizedField(currentImage, 'alt', currentLanguage) || 'Enlarged photo'}
+                    className="max-h-[55dvh] sm:max-h-[65dvh] w-auto max-w-full object-contain animate-fade-in"
+                    loading="eager"
+                  />
+                </div>
+              )}
 
               <div className="mt-3 text-center max-w-2xl px-2">
+                {currentImage.type === 'video' && getLocalizedField(currentImage, 'title', currentLanguage) && (
+                  <p className="text-white text-xs sm:text-base font-semibold leading-snug">
+                    {getLocalizedField(currentImage, 'title', currentLanguage)}
+                  </p>
+                )}
                 {getLocalizedField(currentImage, 'caption', currentLanguage) && (
                   <p className="text-white text-xs sm:text-base font-medium leading-snug">
                     {getLocalizedField(currentImage, 'caption', currentLanguage)}
@@ -492,12 +556,28 @@ export default function Gallery() {
                         : 'border-transparent opacity-55 hover:opacity-90'
                     }`}
                   >
-                    <ImageWithFallback
-                      src={thumb.src}
-                      alt=""
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
+                    {thumb.type === 'video' ? (
+                      <>
+                        <video
+                          src={thumb.src}
+                          className="h-full w-full object-cover"
+                          preload="metadata"
+                          playsInline
+                          muted
+                          aria-hidden="true"
+                        />
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/25" aria-hidden="true">
+                          <Play className="h-4 w-4 fill-current text-white" />
+                        </span>
+                      </>
+                    ) : (
+                      <ImageWithFallback
+                        src={thumb.src}
+                        alt=""
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    )}
                   </button>
                 );
               })}
